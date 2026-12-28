@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>抖音小站05·成语接龙擂台</title>
+<style>
+:root{
+--paper:#f6efdd;
+--paper-2:#efe3c8;
+--card:#fffaf0;
+--ink:#211a12;
+--ink-soft:#5c5142;
+--vermilion:#c73e2c;
+--vermilion-dark:#a32d1f;
+--gold:#b8862f;
+--green:#2e6b4f;
+--line:#d8c9a6;
+--serif:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
+--sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+font-family:var(--sans);
+color:var(--ink);
+background:
+radial-gradient(circle at 15% 8%, rgba(199,62,44,.07), transparent 34%),
+radial-gradient(circle at 88% 92%, rgba(184,134,47,.12), transparent 36%),
+repeating-linear-gradient(0deg, rgba(92,81,66,.035) 0 1px, transparent 1px 26px),
+var(--paper);
+min-height:100vh;
+padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible, textarea:focus-visible{outline:3px solid rgba(199,62,44,.45);outline-offset:2px}
+
+.wrap{max-width:620px;margin:0 auto;padding:18px 16px 40px;position:relative}
+.side-text{
+display:none;position:fixed;top:50%;transform:translateY(-50%);
+writing-mode:vertical-rl;font-family:var(--serif);letter-spacing:.55em;
+color:rgba(92,81,66,.5);font-size:15px;user-select:none;
+}
+.side-text.left{left:max(18px, calc(50% - 430px))}
+.side-text.right{right:max(18px, calc(50% - 430px))}
+@media (min-width:900px){.side-text{display:block}}
+
+/* ---------- top strip ---------- */
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.seal{
+width:40px;height:40px;flex:0 0 40px;background:var(--vermilion);color:#fff8ec;
+display:grid;place-items:center;font-family:var(--serif);font-size:22px;font-weight:700;
+border-radius:7px;transform:rotate(-3deg);
+box-shadow:inset 0 0 0 2px rgba(255,248,236,.55), 0 3px 8px rgba(163,45,31,.28);
+}
+.topbar>.meta{font-size:13px;color:var(--ink-soft);letter-spacing:.08em}
+.topbar>.meta b{color:var(--ink)}
+.topbar>.spacer{flex:1}
+.chip{
+font-size:12px;color:var(--vermilion-dark);border:1px solid rgba(199,62,44,.5);
+padding:5px 10px;border-radius:999px;background:rgba(255,250,240,.7);white-space:nowrap;
+}
+
+/* ---------- hero / start ---------- */
+.hero{text-align:center;padding:20px 0 4px}
+.hero h1{
+font-family:var(--serif);font-weight:900;margin:0;
+font-size:clamp(52px,15vw,84px);letter-spacing:.14em;line-height:1.08;
+text-shadow:0 2px 0 rgba(184,134,47,.25);
+}
+.hero h1 .red{color:var(--vermilion)}
+.hero .sub{margin:12px 0 0;color:var(--ink-soft);font-size:16px;letter-spacing:.22em}
+.brush{height:5px;margin:20px auto 0;max-width:340px;border-radius:99px;
+background:linear-gradient(90deg,transparent,var(--ink) 18%,var(--ink) 82%,transparent);opacity:.75}
+
+.example{
+margin:24px 0 0;background:var(--card);border:1.5px solid var(--ink);
+box-shadow:5px 5px 0 rgba(33,26,18,.14);border-radius:14px;padding:20px 14px 16px;text-align:center;
+}
+.example>.row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.example .idiom{font-family:var(--serif);font-size:clamp(30px,9vw,42px);font-weight:800;letter-spacing:.1em}
+.example .arrow{font-size:26px;color:var(--vermilion);font-weight:700}
+.hl{
+display:inline-grid;place-items:center;width:1.28em;height:1.28em;border-radius:50%;
+background:var(--vermilion);color:#fff8ec;vertical-align:-.22em;margin:0.02em;
+}
+.example p{margin:12px 4px 0;color:var(--ink-soft);font-size:14px;line-height:1.7}
+.example p b{color:var(--vermilion-dark)}
+
+.rules{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.rules li{
+display:flex;gap:12px;align-items:flex-start;background:rgba(255,250,240,.72);
+border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:15px;line-height:1.65;
+}
+.rules .num{
+flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);
+display:grid;place-items:center;font-family:var(--serif);font-size:14px;margin-top:1px;
+}
+.rules b{color:var(--vermilion-dark)}
+
+.big-btn{
+display:block;width:100%;margin-top:26px;min-height:62px;border:none;border-radius:14px;
+background:var(--vermilion);color:#fff8ec;font-family:var(--serif);
+font-size:25px;font-weight:800;letter-spacing:.3em;text-indent:.3em;
+box-shadow:0 6px 0 var(--vermilion-dark),0 12px 22px rgba(163,45,31,.3);
+transition:transform 0.08s ease, box-shadow 0.08s ease;
+}
+.big-btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--vermilion-dark)}
+.start-note{text-align:center;color:var(--ink-soft);font-size:13px;margin:14px 0 0;letter-spacing:.06em}
+.best-line{text-align:center;color:var(--gold);font-size:14px;margin:8px 0 0;font-weight:700;min-height:20px}
+
+/* ---------- game ---------- */
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn 0.3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.hud{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.hud>.box{
+background:var(--card);border:1px solid var(--line);border-radius:12px;
+padding:9px 6px 8px;text-align:center;position:relative;overflow:visible;
+}
+.hud .label{font-size:11px;letter-spacing:.3em;text-indent:.3em;color:var(--ink-soft)}
+.hud .value{font-family:var(--serif);font-size:30px;font-weight:900;line-height:1.15}
+.hud .value.time-low{color:var(--vermilion);animation:pulse 0.5s ease infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.12)}}
+.streak-wrap{display:flex;align-items:center;justify-content:center;gap:3px}
+.flame{width:24px;height:24px;opacity:.22;transition:opacity 0.2s}
+.flame.on{opacity:1;animation:flicker 0.45s ease infinite alternate;transform-origin:50% 90%}
+@keyframes flicker{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.14) rotate(2deg)}}
+.float-score{
+position:absolute;left:50%;top:2px;transform:translateX(-50%);
+color:var(--green);font-family:var(--serif);font-weight:900;font-size:20px;
+pointer-events:none;animation:floatUp 0.9s ease forwards;white-space:nowrap;z-index:3;
+}
+.float-score.minus{color:var(--vermilion)}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,6px)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-30px)}}
+
+.timer-track{height:10px;background:var(--paper-2);border:1px solid var(--line);border-radius:99px;margin-top:12px;overflow:hidden}
+.timer-fill{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--vermilion));transition:width 0.12s linear}
+.timer-fill.low{background:var(--vermilion)}
+
+.stage{
+margin-top:18px;background:var(--card);border:1.5px solid var(--ink);border-radius:16px;
+box-shadow:6px 6px 0 rgba(33,26,18,.14);padding:26px 14px 22px;text-align:center;position:relative;
+}
+.stage>.round-tag{
+position:absolute;top:-13px;left:18px;background:var(--ink);color:var(--paper);
+font-size:12px;letter-spacing:.25em;text-indent:.25em;padding:5px 12px;border-radius:99px;
+}
+.stage>.chain-tag{
+position:absolute;top:-13px;right:18px;background:var(--gold);color:#fff8ec;
+font-size:12px;letter-spacing:.2em;text-indent:.2em;padding:5px 12px;border-radius:99px;
+}
+.current-idiom{font-family:var(--serif);font-weight:900;font-size:clamp(46px,14vw,68px);letter-spacing:.12em;line-height:1.15}
+.current-idiom>.last{color:var(--vermilion);position:relative}
+.current-idiom>.last::after{
+content:"";position:absolute;left:50%;bottom:-.08em;transform:translateX(-50%);
+width:.16em;height:.16em;border-radius:50%;background:var(--vermilion);
+}
+.prompt{margin:16px 0 0;font-size:16px;color:var(--ink-soft);letter-spacing:.05em}
+.prompt b{color:var(--vermilion-dark);font-family:var(--serif);font-size:20px}
+
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.option{
+min-height:74px;background:var(--card);border:1.5px solid var(--ink);border-radius:14px;
+font-family:var(--serif);font-size:clamp(23px,6.6vw,30px);font-weight:800;letter-spacing:.1em;color:var(--ink);
+box-shadow:3px 3px 0 rgba(33,26,18,.16);padding:12px 4px;
+transition:transform 0.08s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+.option:active{transform:translateY(2px)}
+.option:disabled{cursor:default}
+.option.correct{background:#e3f0e6;border-color:var(--green);color:var(--green);box-shadow:3px 3px 0 rgba(46,107,79,.35)}
+.option.wrong{background:#fbe7e1;border-color:var(--vermilion);color:var(--vermilion-dark);animation:shake 0.4s ease}
+.option.dim{opacity:.42}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+
+.feedback{
+display:none;margin-top:16px;border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.75;
+border:1.5px solid var(--line);background:rgba(255,250,240,.9);
+}
+.feedback.show{display:block;animation:fadeIn 0.25s ease}
+.feedback.good{border-color:var(--green)}
+.feedback.bad{border-color:var(--vermilion)}
+.feedback>.fb-title{font-family:var(--serif);font-size:20px;font-weight:900;letter-spacing:.08em}
+.feedback.good>.fb-title{color:var(--green)}
+.feedback.bad>.fb-title{color:var(--vermilion-dark)}
+.feedback>.fb-def{color:var(--ink-soft);margin-top:2px}
+.feedback>.fb-def b{color:var(--ink);font-family:var(--serif)}
+.continue-btn{
+display:none;width:100%;margin-top:14px;min-height:54px;border:none;border-radius:12px;
+background:var(--ink);color:var(--paper);font-family:var(--serif);font-size:20px;font-weight:800;letter-spacing:.25em;text-indent:.25em;
+}
+.continue-btn.show{display:block}
+
+.trail{margin-top:22px}
+.trail h3{font-family:var(--serif);font-size:15px;letter-spacing:.3em;color:var(--ink-soft);margin:0 0 10px;font-weight:700}
+.trail>.chips{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.trail .t-chip{
+font-family:var(--serif);font-size:15px;font-weight:700;background:rgba(255,250,240,.85);
+border:1px solid var(--line);border-radius:8px;padding:5px 9px;
+}
+.trail .t-chip.now{border-color:var(--vermilion);color:var(--vermilion-dark)}
+.trail .t-arrow{color:var(--gold);font-size:13px}
+.quit-row{text-align:center;margin-top:26px}
+.quit-btn{
+background:none;border:none;color:var(--ink-soft);font-size:14px;letter-spacing:.15em;
+padding:12px 20px;min-height:44px;text-decoration:underline;text-underline-offset:4px;
+}
+
+/* ---------- result ---------- */
+.result-card{
+margin-top:18px;background:var(--card);border:1.5px solid var(--ink);border-radius:18px;
+box-shadow:6px 6px 0 rgba(33,26,18,.14);padding:30px 18px 24px;text-align:center;position:relative;overflow:hidden;
+}
+.result-card>.r-label{letter-spacing:.45em;text-indent:.45em;color:var(--ink-soft);font-size:13px}
+.result-score{font-family:var(--serif);font-size:clamp(72px,22vw,104px);font-weight:900;line-height:1.05;color:var(--ink)}
+.result-score small{font-size:24px;color:var(--ink-soft);font-weight:700}
+.title-stamp{
+display:inline-block;margin-top:6px;background:var(--vermilion);color:#fff8ec;
+font-family:var(--serif);font-size:26px;font-weight:900;letter-spacing:.35em;text-indent:.35em;
+padding:9px 22px 9px 26px;border-radius:9px;transform:rotate(-2.5deg);
+box-shadow:inset 0 0 0 2px rgba(255,248,236,.55),0 5px 14px rgba(163,45,31,.32);
+}
+.title-desc{color:var(--ink-soft);font-size:15px;margin:16px 6px 0;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.stats>.s-box{background:rgba(246,239,221,.8);border:1px solid var(--line);border-radius:12px;padding:12px 4px 10px}
+.stats .s-val{font-family:var(--serif);font-size:28px;font-weight:900}
+.stats .s-lab{font-size:12px;color:var(--ink-soft);letter-spacing:.2em;text-indent:.2em;margin-top:2px}
+.confetti{position:absolute;top:-12px;width:8px;height:13px;border-radius:2px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(460px) rotate(560deg);opacity:0}}
+
+.copy-card{margin-top:22px}
+.copy-card h3,.wrong-review h3{font-family:var(--serif);font-size:17px;letter-spacing:.25em;margin:0 0 12px}
+.copy-card textarea{
+width:100%;min-height:160px;resize:vertical;border:1.5px dashed var(--gold);border-radius:14px;
+background:rgba(255,250,240,.9);padding:15px 16px;font-family:var(--sans);font-size:14.5px;line-height:1.8;color:var(--ink);
+}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.btn{
+min-height:56px;border-radius:13px;font-family:var(--serif);font-size:19px;font-weight:800;letter-spacing:.18em;text-indent:.18em;
+transition:transform 0.08s ease;
+}
+.btn:active{transform:translateY(2px)}
+.btn-primary{background:var(--vermilion);color:#fff8ec;border:none;box-shadow:0 5px 0 var(--vermilion-dark)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);box-shadow:3px 3px 0 rgba(33,26,18,.16)}
+.copy-tip{text-align:center;font-size:13px;color:var(--green);font-weight:700;min-height:20px;margin:10px 0 0}
+
+.wrong-review{margin-top:28px}
+.wrong-item{
+background:rgba(255,250,240,.85);border:1px solid var(--line);border-radius:13px;
+padding:14px 16px;margin-bottom:10px;font-size:14.5px;line-height:1.75;
+}
+.wrong-item>.w-chain{font-family:var(--serif);font-size:18px;font-weight:800}
+.wrong-item .w-chain>.ok{color:var(--green)}
+.wrong-item>.w-yours{color:var(--vermilion-dark)}
+.wrong-item>.w-def{color:var(--ink-soft)}
+.all-correct{
+text-align:center;background:#e9f2ea;border:1px solid var(--green);color:var(--green);
+border-radius:13px;padding:18px;font-family:var(--serif);font-size:18px;font-weight:800;letter-spacing:.1em;
+}
+.footer-note{text-align:center;color:rgba(92,81,66,.75);font-size:12.5px;margin-top:34px;letter-spacing:.14em;line-height:1.9}
+
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<div class="side-text left">一字接一字 · 连环不断</div>
+<div class="side-text right">六十秒擂台 · 谁与争锋</div>
+
+<div class="wrap">
+<div class="topbar">
+<div class="seal" aria-hidden="true">擂</div>
+<div class="meta"><b>成语接龙擂台</b><br>60 秒 · 4 选 1</div>
+<div class="spacer"></div>
+<div class="chip" id="bankChip">题库加载中</div>
+</div>
+
+<!-- ======== START ======== -->
+<section class="screen active" id="screen-start">
+<div class="hero">
+<h1>接龙<span class="red">擂台</span></h1>
+<p class="sub">一 字 接 一 字 · 看 你 能 连 多 长</p>
+<div class="brush" aria-hidden="true"></div>
+</div>
+
+<div class="example">
+<div class="row">
+<span class="idiom">一心一<span class="hl">意</span></span>
+<span class="arrow" aria-hidden="true">→</span>
+<span class="idiom"><span class="hl">意</span>气风发</span>
+</div>
+<p>用上一个成语的<b>最后一个字</b>开头接下一个成语：<b>同字</b>可以，<b>同音</b>也行——比如「意」还能接「异口同声」。</p>
+</div>
+
+<ul class="rules">
+<li><span class="num">壹</span><span>每轮给出一个成语，从 <b>4 个选项</b>里选出能接上的那一个，接对的成语会成为下一题的开头，环环相扣。</span></li>
+<li><span class="num">贰</span><span>限时 <b>60 秒</b>。答对 <b>+10 分</b>起，连胜越长加分越多，火焰越旺；答错 <b>扣 3 秒</b>，并亮出正确答案和释义，记下来再战。</span></li>
+<li><span class="num">叁</span><span>题库有 <b>3 条长链</b>轮换出题，每局随机抽一条。时间到结算称号，成绩卡一键复制，发给朋友来挑战。</span></li>
+</ul>
+
+<button class="big-btn" id="startBtn" type="button">登 台 开 接</button>
+<p class="best-line" id="bestLine"></p>
+<p class="start-note">无需登录 · 打开就能玩 · 适合评论区接力挑战</p>
+</section>
+
+<!-- ======== GAME ======== -->
+<section class="screen" id="screen-game">
+<div class="hud">
+<div class="box" id="scoreBox">
+<div class="label">得分</div>
+<div class="value" id="scoreVal">0</div>
+</div>
+<div class="box">
+<div class="label">连胜</div>
+<div class="value streak-wrap">
+<svg class="flame" id="flameIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#d9481f" d="M12 2.5c.8 3.2-.6 4.9-1.9 6.4C8.9 10.3 8 11.5 8 13.5a4.5 4.5 0 0 0 9 0c0-1.2-.5-2.2-1.1-3.2-.4 1-1 1.7-1.9 2.2.3-3.4-.5-6.8-2-10z"/></svg>
+<span id="streakVal">0</span>
+</div>
+</div>
+<div class="box" id="timeBox">
+<div class="label">剩余秒</div>
+<div class="value" id="timeVal">60</div>
+</div>
+</div>
+<div class="timer-track" aria-hidden="true"><div class="timer-fill" id="timerFill"></div></div>
+
+<div class="stage">
+<span class="round-tag" id="roundTag">第 1 接</span>
+<span class="chain-tag" id="chainTag">青云链</span>
+<div class="current-idiom" id="currentIdiom" aria-label="当前成语"></div>
+<p class="prompt" id="promptText"></p>
+</div>
+
+<div class="options" id="options" role="group" aria-label="接龙选项"></div>
+
+<div class="feedback" id="feedback" aria-live="polite">
+<div class="fb-title" id="fbTitle"></div>
+<div class="fb-def" id="fbDef"></div>
+<button class="continue-btn" id="continueBtn" type="button">继 续 接 龙</button>
+</div>
+
+<div class="trail">
+<h3>接 龙 足 迹</h3>
+<div class="chips" id="trailChips"></div>
+</div>
+
+<div class="quit-row">
+<button class="quit-btn" id="quitBtn" type="button">提前结算</button>
+</div>
+</section>
+
+<!-- ======== RESULT ======== -->
+<section class="screen" id="screen-end">
+<div class="result-card" id="resultCard">
+<div class="r-label">本 局 得 分</div>
+<div class="result-score"><span id="finalScore">0</span><small> 分</small></div>
+<div><span class="title-stamp" id="titleStamp">初登擂台</span></div>
+<p class="title-desc" id="titleDesc"></p>
+<div class="stats">
+<div class="s-box"><div class="s-val" id="statCorrect">0/0</div><div class="s-lab">答 对</div></div>
+<div class="s-box"><div class="s-val" id="statStreak">0</div><div class="s-lab">最高连胜</div></div>
+<div class="s-box"><div class="s-val" id="statRate">0%</div><div class="s-lab">正 确 率</div></div>
+</div>
+</div>
+
+<div class="copy-card">
+<h3>成 绩 卡 · 复 制 分 享</h3>
+<textarea id="shareText" readonly aria-label="可复制的成绩卡文本"></textarea>
+<div class="btn-row">
+<button class="btn btn-primary" id="copyBtn" type="button">复制成绩卡</button>
+<button class="btn btn-ghost" id="againBtn" type="button">再战一局</button>
+</div>
+<p class="copy-tip" id="copyTip" aria-live="polite"></p>
+</div>
+
+<div class="wrong-review">
+<h3>错 题 回 顾</h3>
+<div id="wrongList"></div>
+</div>
+
+<p class="footer-note">成语接龙擂台 · 同字同音皆可接<br>把成绩卡发到评论区，看看谁接得更长</p>
+</section>
+</div>
+
+<script>
+/* ================= 题库：3 条长链，每条 40+ 个成语，环环相扣（同字相接） ================= */
+var CHAINS = [
+{ name: "青云链", items: [
+["一心一意","心思、意念专一。"],
+["意气风发","精神振奋，气概豪迈。"],
+["发扬光大","使好的事物不断发展、扩大。"],
+["大显身手","充分显示本领和才能。"],
+["手到擒来","做事很有把握，毫不费力。"],
+["来日方长","将来的日子还很长，事情还可从容去做。"],
+["长驱直入","长距离迅速行进，深入敌方；也比喻进展迅速深入。"],
+["入木三分","形容书法笔力强劲，也比喻见解深刻。"],
+["分秒必争","一点时间也不浪费。"],
+["争先恐后","争着向前，唯恐落后。"],
+["后来居上","后来的人或事物超过先前的。"],
+["上下同心","上下团结一致。"],
+["心想事成","心里想的事都能实现。"],
+["成千上万","数量非常多。"],
+["万众一心","千万人一条心，团结一致。"],
+["心花怒放","心里高兴极了。"],
+["放虎归山","把老虎放回山林，比喻放走敌人留下后患。"],
+["山穷水尽","山和水都到了尽头，比喻无路可走、陷入绝境。"],
+["尽善尽美","极其完善、美好。"],
+["美不胜收","美好的东西太多，一时看不过来。"],
+["收放自如","收和放都运用自如，比喻控制自如。"],
+["如鱼得水","好像鱼得到水，比喻得到适合自己的环境。"],
+["水到渠成","水流到处自然形成水道，比喻条件成熟事情自然成功。"],
+["成竹在胸","做事之前已有完整计划和把握。"],
+["胸有成竹","做事之前已有完整计划和把握。"],
+["竹报平安","旧时家信报平安，现多用作祝人平安。"],
+["安步当车","慢慢步行，就当乘车，形容从容不迫。"],
+["车水马龙","车马很多，来往热闹。"],
+["龙马精神","精神旺盛，奋发有为。"],
+["神采飞扬","精神焕发，神采奕奕。"],
+["扬长避短","发扬长处，回避短处。"],
+["短兵相接","近距离搏斗，也比喻面对面交锋。"],
+["接二连三","一个接着一个，连续不断。"],
+["三心二意","心思不专一，犹豫不决。"],
+["意气用事","凭感情冲动办事，不理智。"],
+["事在人为","事情的成败取决于人的努力。"],
+["为人师表","在人品学问方面做别人学习的榜样。"],
+["表里如一","言行和思想完全一致。"],
+["一帆风顺","船挂满帆顺风行驶，比喻非常顺利。"],
+["顺水推舟","顺着水流推船，比喻顺势行事。"],
+["舟车劳顿","旅途劳累困顿。"],
+["顿开茅塞","一下子心里明白过来。"],
+["塞翁失马","比喻祸福相依、互相转化。"],
+["马到成功","战马一到就取胜，比喻事情顺利成功。"],
+["功成名就","功业建立，名声成就。"]
+]},
+{ name: "春风链", items: [
+["春风得意","处境顺利，心情得意。"],
+["意犹未尽","兴致还没有满足，还没有尽兴。"],
+["尽心尽力","用尽心思和力量。"],
+["力争上游","努力争取先进。"],
+["游刃有余","做事熟练，解决问题轻松自如。"],
+["余音绕梁","歌声或乐声美妙，余音久久不散。"],
+["梁上君子","窃贼的代称。"],
+["子虚乌有","虚构的、不存在的事情。"],
+["有备无患","事先有准备，就可避免祸患。"],
+["患得患失","没得到时怕得不到，得到后怕失去，形容斤斤计较得失。"],
+["失而复得","失去后又重新得到。"],
+["得过且过","只要能过得去就勉强过，形容敷衍了事。"],
+["过目不忘","看过一遍就不会忘记，记忆力强。"],
+["忘乎所以","因得意或兴奋而忘了应有的举止。"],
+["以一当十","一个人抵得上十个人，形容勇猛。"],
+["十万火急","形容事情紧急到了极点。"],
+["急中生智","紧急时想出好办法。"],
+["智勇双全","既有智慧，又有勇气。"],
+["全力以赴","把全部力量都投入进去。"],
+["赴汤蹈火","不避艰险，奋勇向前。"],
+["火树银花","形容灯火或焰火绚丽灿烂。"],
+["花言巧语","虚假而动听的话。"],
+["语重心长","话语恳切，情意深长。"],
+["长年累月","经历许多年月，形容时间长久。"],
+["月下老人","传说中掌管婚姻的神仙，也指媒人。"],
+["人杰地灵","人才杰出，地方灵秀。"],
+["灵机一动","急忙中想出一个好主意。"],
+["动之以情","用感情来打动人。"],
+["情投意合","双方思想感情融洽，合得来。"],
+["合情合理","符合情理。"],
+["理直气壮","理由充分，说话有气势。"],
+["壮志凌云","志向远大，气概豪迈。"],
+["云淡风轻","天气晴好，也形容淡泊宁静的心境。"],
+["轻而易举","事情容易做，不费力气。"],
+["举世闻名","全世界都知道，形容非常有名。"],
+["名副其实","名称或名声与实际相符合。"],
+["实事求是","从实际出发，按实际情况办事。"],
+["是非分明","正确和错误分得很清楚。"],
+["明辨是非","分清正确和错误。"],
+["非同小可","事情重要或情况严重，不能小看。"],
+["可想而知","不用说明就能想象到。"],
+["知难而进","明知困难，仍勇敢前进。"],
+["进退自如","前进或后退都随意自如，形容行动从容。"],
+["如雷贯耳","名声很大，如雷声传入耳中。"],
+["耳目一新","所见所闻都给人新鲜的感觉。"]
+]},
+{ name: "书香链", items: [
+["凿壁偷光","凿穿墙壁借邻家烛光读书，形容刻苦学习。"],
+["光明磊落","胸怀坦白，正大光明。"],
+["落落大方","言谈举止自然不拘束。"],
+["方方正正","端正整齐，也形容人品正直。"],
+["正大光明","心怀坦白，言行正派。"],
+["明日黄花","比喻过时或失去意义的事物。"],
+["花前月下","花丛前、月光下，多指恋人相会处。"],
+["下里巴人","原指战国楚国民间歌曲，后比喻通俗文艺。"],
+["人才辈出","有才能的人不断涌现。"],
+["出人头地","超出一般人，高人一等。"],
+["地大物博","土地辽阔，物产丰富。"],
+["博古通今","通晓古今事理，学识渊博。"],
+["今非昔比","现在不是过去能比的，形容变化大。"],
+["比比皆是","到处都是，形容极其常见。"],
+["是非曲直","正确、错误、有理、无理。"],
+["直截了当","说话做事爽快，不绕弯子。"],
+["当机立断","在紧要时刻立即做出决断。"],
+["断章取义","不顾全篇，只取其中一段或一句的意思。"],
+["义无反顾","为正义勇往直前，绝不退缩。"],
+["顾全大局","从整体利益出发，照顾整个局面。"],
+["局促不安","拘谨不自然，心里不安。"],
+["安然自若","安稳镇定，若无其事。"],
+["若无其事","好像没有那回事，形容镇定自如。"],
+["事必躬亲","凡事都亲自去做。"],
+["亲密无间","关系亲密，没有隔阂。"],
+["间不容发","间隔极小，形容情势危急。"],
+["发奋图强","决心努力，谋求强盛。"],
+["强身健体","使身体强健。"],
+["体贴入微","对人照顾关怀非常细致周到。"],
+["微不足道","非常渺小，不值得一提。"],
+["道听途说","路上听来的传闻，多指没有根据的话。"],
+["说一不二","说了算数，形容说话有信用。"],
+["二龙戏珠","双龙戏珠的吉祥图案。"],
+["珠光宝气","形容服饰、陈设非常华贵。"],
+["气象万千","景象千变万化，非常壮观。"],
+["千载难逢","一千年也难遇到，形容机会难得。"],
+["逢凶化吉","遇到凶险能转化为吉祥。"],
+["吉祥如意","吉祥顺心，多用作祝福语。"],
+["意在言外","意思在言语之外，需要体会。"],
+["外强中干","外表强大，内里空虚。"]
+]}
+];
+
+/* 首字拼音（不带声调）：生成干扰项时排除同音字，保证只有一个正确答案 */
+var PINYIN = {
+"一":"yi","意":"yi","发":"fa","大":"da","手":"shou","来":"lai","长":"chang","入":"ru",
+"分":"fen","争":"zheng","后":"hou","上":"shang","心":"xin","成":"cheng","万":"wan",
+"放":"fang","山":"shan","尽":"jin","美":"mei","收":"shou","如":"ru","水":"shui",
+"胸":"xiong","竹":"zhu","安":"an","车":"che","龙":"long","神":"shen","扬":"yang",
+"短":"duan","接":"jie","三":"san","事":"shi","为":"wei","表":"biao","顺":"shun",
+"舟":"zhou","顿":"dun","塞":"sai","马":"ma","功":"gong","春":"chun","力":"li",
+"游":"you","余":"yu","梁":"liang","子":"zi","有":"you","患":"huan","失":"shi",
+"得":"de","过":"guo","忘":"wang","以":"yi","十":"shi","急":"ji","智":"zhi",
+"全":"quan","赴":"fu","火":"huo","花":"hua","语":"yu","月":"yue","人":"ren",
+"灵":"ling","动":"dong","情":"qing","合":"he","理":"li","壮":"zhuang","云":"yun",
+"轻":"qing","举":"ju","名":"ming","实":"shi","是":"shi","明":"ming","非":"fei",
+"可":"ke","知":"zhi","进":"jin","耳":"er","凿":"zao","光":"guang","落":"luo",
+"方":"fang","正":"zheng","下":"xia","出":"chu","地":"di","博":"bo","今":"jin",
+"比":"bi","直":"zhi","当":"dang","断":"duan","义":"yi","顾":"gu","局":"ju",
+"若":"ruo","亲":"qin","间":"jian","强":"qiang","体":"ti","微":"wei","道":"dao",
+"说":"shuo","二":"er","珠":"zhu","气":"qi","千":"qian","逢":"feng","吉":"ji","外":"wai"
+};
+
+/* 全部成语池（去重），供干扰项抽取 */
+var POOL = [];
+(function(){
+var seen = {};
+CHAINS.forEach(function(chain){
+chain.items.forEach(function(it){
+if(!seen[it[0]]){ seen[it[0]] = true; POOL.push(it[0]);}
+});
+});
+})();
+
+var TOTAL_QUESTIONS = CHAINS.reduce(function(s,c){ return s + c.items.length - 1;}, 0);
+document.getElementById("bankChip").textContent = "题库 " + TOTAL_QUESTIONS + " 题 · 3 条链";
+
+/* ================= 状态 ================= */
+var state = null;
+var lastChainIdx = -1;
+var sessionBest = 0;
+var timerId = null;
+
+function $(id){ return document.getElementById(id);}
+function shuffle(arr){
+var a = arr.slice();
+for(var i = a.length - 1; i > 0; i--){
+var j = Math.floor(Math.random() * (i + 1));
+var t = a[i]; a[i] = a[j]; a[j] = t;
+}
+return a;
+}
+function showScreen(name){
+["start","game","end"].forEach(function(n){
+$("screen-" + n).classList.toggle("active", n === name);
+});
+window.scrollTo(0, 0);
+}
+
+/* ================= 开局 ================= */
+function startGame(){
+var idx;
+do { idx = Math.floor(Math.random() * CHAINS.length);}
+while (CHAINS.length > 1 && idx === lastChainIdx);
+lastChainIdx = idx;
+
+state = {
+chain: CHAINS[idx],
+pos: 0, // 当前成语在链中的下标
+score: 0,
+streak: 0,
+maxStreak: 0,
+correct: 0,
+answered: 0,
+timeLeft: 60,
+paused: false,
+locked: false,
+finishedChain: false,
+trail: [CHAINS[idx].items[0][0]],
+wrongs: []
+};
+$("chainTag").textContent = state.chain.name;
+showScreen("game");
+renderHud();
+nextQuestion();
+clearInterval(timerId);
+timerId = setInterval(tick, 100);
+}
+
+function tick(){
+if(!state || state.paused) return;
+state.timeLeft -= 0.1;
+if(state.timeLeft <= 0){
+state.timeLeft = 0;
+renderHud();
+endGame();
+return;
+}
+renderHud();
+}
+
+function renderHud(){
+$("scoreVal").textContent = state.score;
+$("streakVal").textContent = state.streak;
+$("flameIcon").classList.toggle("on", state.streak >= 2);
+var t = Math.ceil(state.timeLeft);
+var tv = $("timeVal");
+tv.textContent = t;
+tv.classList.toggle("time-low", t <= 10);
+var fill = $("timerFill");
+fill.style.width = Math.max(0, state.timeLeft / 60 * 100) + "%";
+fill.classList.toggle("low", t <= 10);
+}
+
+function floatText(boxId, text, minus){
+var el = document.createElement("div");
+el.className = "float-score" + (minus? " minus": "");
+el.textContent = text;
+$(boxId).appendChild(el);
+setTimeout(function(){ el.remove();}, 950);
+}
+
+/* ================= 出题 ================= */
+function nextQuestion(){
+var items = state.chain.items;
+var current = items[state.pos][0];
+var correct = items[state.pos + 1][0];
+var needChar = current.charAt(current.length - 1);
+var needPinyin = PINYIN[needChar] || "";
+
+/* 干扰项：首字不同、首字拼音也不同（排除同音）、未在本局出现过 */
+var used = {};
+state.trail.forEach(function(w){ used[w] = true;});
+var candidates = POOL.filter(function(w){
+var first = w.charAt(0);
+return w!== correct &&!used[w] && first!== needChar &&
+(PINYIN[first] || first)!== needPinyin;
+});
+var distractors = shuffle(candidates).slice(0, 3);
+var options = shuffle([correct].concat(distractors));
+
+state.current = current;
+state.correctAnswer = correct;
+state.correctDef = items[state.pos + 1][1];
+state.needChar = needChar;
+state.locked = false;
+
+$("roundTag").textContent = "第 " + (state.answered + 1) + " 接";
+$("currentIdiom").innerHTML =
+current.slice(0, -1).split("").join("") +
+'<span class="last">' + needChar + "</span>";
+$("promptText").innerHTML =
+"请用 <b>「" + needChar + "」</b> 字开头（同音也可）接下一个成语";
+hideFeedback();
+renderTrail(current);
+
+var box = $("options");
+box.innerHTML = "";
+options.forEach(function(word){
+var btn = document.createElement("button");
+btn.type = "button";
+btn.className = "option";
+btn.textContent = word;
+btn.addEventListener("click", function(){ choose(btn, word);});
+box.appendChild(btn);
+});
+}
+
+function renderTrail(current){
+var chips = $("trailChips");
+chips.innerHTML = "";
+var show = state.trail.slice(-7);
+if(state.trail.length > 7){
+var dots = document.createElement("span");
+dots.className = "t-arrow";
+dots.textContent = "… →";
+chips.appendChild(dots);
+}
+show.forEach(function(word, i){
+if(i > 0){
+var arrow = document.createElement("span");
+arrow.className = "t-arrow";
+arrow.textContent = "→";
+chips.appendChild(arrow);
+}
+var chip = document.createElement("span");
+chip.className = "t-chip" + (word === current && i === show.length - 1? " now": "");
+chip.textContent = word;
+chips.appendChild(chip);
+});
+}
+
+function hideFeedback(){
+$("feedback").className = "feedback";
+$("continueBtn").className = "continue-btn";
+}
+
+/* ================= 答题 ================= */
+function choose(btn, word){
+if(!state || state.locked || state.timeLeft <= 0) return;
+state.locked = true;
+state.answered++;
+
+var buttons = $("options").querySelectorAll(".option");
+buttons.forEach(function(b){
+b.disabled = true;
+if(b.textContent === state.correctAnswer) b.classList.add("correct");
+else if(b === btn) b.classList.add("wrong");
+else b.classList.add("dim");
+});
+
+if(word === state.correctAnswer){
+state.correct++;
+state.streak++;
+if(state.streak > state.maxStreak) state.maxStreak = state.streak;
+var gain = 10 + Math.min(state.streak - 1, 5) * 2;
+state.score += gain;
+floatText("scoreBox", "+" + gain, false);
+renderHud();
+
+var fb = $("feedback");
+fb.className = "feedback show good";
+$("fbTitle").textContent =
+state.streak >= 3? "接上了！连胜 ×" + state.streak + "，火焰正旺": "接上了！";
+$("fbDef").innerHTML = "<b>" + state.correctAnswer + "</b>：" + state.correctDef;
+$("continueBtn").className = "continue-btn";
+
+setTimeout(function(){ advance();}, 950);
+} else {
+state.streak = 0;
+state.timeLeft = Math.max(0, state.timeLeft - 3);
+state.wrongs.push({
+prev: state.current,
+correct: state.correctAnswer,
+def: state.correctDef,
+chosen: word
+});
+floatText("timeBox", "-3 秒", true);
+renderHud();
+
+state.paused = true; /* 停表读释义，扣的 3 秒已经算过 */
+var fb2 = $("feedback");
+fb2.className = "feedback show bad";
+$("fbTitle").textContent = "差一点！扣 3 秒";
+$("fbDef").innerHTML =
+"你选了「" + word + "」，正确接法是 <b>" + state.current + " → " +
+state.correctAnswer + "</b>。<br><b>" + state.correctAnswer + "</b>：" + state.correctDef;
+var cont = $("continueBtn");
+cont.textContent = state.timeLeft <= 0? "时 间 到 · 看 结 算": "记 住 了 · 继 续 接 龙";
+cont.className = "continue-btn show";
+cont.focus();
+}
+}
+
+$("continueBtn").addEventListener("click", function(){
+if(!state) return;
+if(state.timeLeft <= 0){ endGame(); return;}
+state.paused = false;
+advance();
+});
+
+function advance(){
+if(!state) return;
+state.pos++;
+state.trail.push(state.chain.items[state.pos][0]);
+if(state.pos >= state.chain.items.length - 1){
+/* 整条链全部接完：通关奖励 */
+state.finishedChain = true;
+state.score += 100;
+endGame();
+return;
+}
+if(state.timeLeft <= 0){ endGame(); return;}
+nextQuestion();
+}
+
+/* ================= 结算 ================= */
+function titleFor(score, correct){
+if(score >= 260) return ["成语宗师", "下笔如有神，接龙不断线——这条链快被你接穿了。"];
+if(score >= 180) return ["接龙高手", "反应快、储备足，擂台上难逢对手。"];
+if(score >= 110) return ["擂台达人", "功底扎实，再练练手速就能冲宗师。"];
+if(score >= 50) return ["擂台新秀", "已经摸到门道，记住错题，下一局更长。"];
+if(correct > 0) return ["初登擂台", "热身完毕，熟悉节奏后再来一局。"];
+return ["蓄势待发", "先记住几个常用成语，下一局从第一接开始连。"];
+}
+
+function endGame(){
+if(!state) return;
+clearInterval(timerId);
+var s = state;
+state = null;
+
+if(s.score > sessionBest) sessionBest = s.score;
+var t = titleFor(s.score, s.correct);
+var rate = s.answered? Math.round(s.correct / s.answered * 100): 0;
+
+$("finalScore").textContent = s.score;
+$("titleStamp").textContent = s.finishedChain? "通关宗师": t[0];
+$("titleDesc").textContent = s.finishedChain
+? "整条「" + s.chain.name + "」被你全部接完，通关奖励 +100 分！"
+: t[1];
+$("statCorrect").textContent = s.correct + "/" + s.answered;
+$("statStreak").textContent = s.maxStreak;
+$("statRate").textContent = rate + "%";
+
+var trailText = s.trail.join(" → ");
+$("shareText").value =
+"我的成绩卡\n" +
+"得分：" + s.score + " 分｜称号：" + (s.finishedChain? "通关宗师": t[0]) + "\n" +
+"答对：" + s.correct + "/" + s.answered + "｜最高连胜：" + s.maxStreak + "｜正确率：" + rate + "%\n" +
+"我的接龙足迹：" + trailText + "\n" +
+"60 秒成语接龙，你能接得比我更长吗？来评论区挑战！";
+$("copyTip").textContent = "";
+
+var list = $("wrongList");
+list.innerHTML = "";
+if(s.wrongs.length === 0){
+var ok = document.createElement("div");
+ok.className = "all-correct";
+ok.textContent = s.answered > 0? "本局零失误，全部接对！": "本局还没有答题，再来一局试试手。";
+list.appendChild(ok);
+} else {
+s.wrongs.forEach(function(w){
+var item = document.createElement("div");
+item.className = "wrong-item";
+item.innerHTML =
+'<div class="w-chain">' + w.prev + ' → <span class="ok">' + w.correct + "</span></div>" +
+'<div class="w-yours">你选了：' + w.chosen + "</div>" +
+'<div class="w-def">' + w.correct + "：" + w.def + "</div>";
+list.appendChild(item);
+});
+}
+
+showScreen("end");
+if(s.score >= 110) confetti();
+updateBestLine();
+}
+
+function confetti(){
+if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+var card = $("resultCard");
+var colors = ["#c73e2c", "#b8862f", "#2e6b4f", "#211a12"];
+for(var i = 0; i < 26; i++){
+var piece = document.createElement("div");
+piece.className = "confetti";
+piece.style.left = Math.random() * 96 + "%";
+piece.style.background = colors[i % colors.length];
+piece.style.animationDuration = (1.4 + Math.random() * 1.2) + "s";
+piece.style.animationDelay = (Math.random() * 0.5) + "s";
+card.appendChild(piece);
+(function(p){ setTimeout(function(){ p.remove();}, 3400);})(piece);
+}
+}
+
+function updateBestLine(){
+$("bestLine").textContent = sessionBest > 0
+? "本次打开的最高分：" + sessionBest + " 分，冲一冲？"
+: "";
+}
+
+/* ================= 按钮 ================= */
+$("startBtn").addEventListener("click", startGame);
+$("againBtn").addEventListener("click", startGame);
+$("quitBtn").addEventListener("click", function(){ if(state) endGame();});
+
+$("copyBtn").addEventListener("click", function(){
+var ta = $("shareText");
+var done = function(){ $("copyTip").textContent = "已复制，去评论区晒成绩吧！";};
+var fallback = function(){
+ta.focus();
+ta.select();
+try {
+if(document.execCommand("copy")) done();
+else $("copyTip").textContent = "已选中文本，长按即可复制。";
+} catch(e){
+$("copyTip").textContent = "已选中文本，长按即可复制。";
+}
+};
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(ta.value).then(done, fallback);
+} else {
+fallback();
+}
+});
+</script>
+</body>
+</html>

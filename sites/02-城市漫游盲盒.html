@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>城市漫游盲盒</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--mint:#0fa47a; --mint-dark:#077a5a; --mint-soft:#dcf5ea; --mint-pale:#eefaf4;
+--lemon:#ffd93d; --lemon-soft:#fff3bf; --ink:#17352b; --ink2:#4a6a5f;
+--paper:#fffef7; --line:#cfe8db; --coral:#ff7a59;
+--shadow:0 10px 30px rgba(7,122,90,.14);
+}
+html{scroll-behavior:smooth}
+body{
+margin:0;color:var(--ink);
+font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+background:
+linear-gradient(rgba(15,164,122,.07) 1px,transparent 1px),
+linear-gradient(90deg,rgba(15,164,122,.07) 1px,transparent 1px),
+linear-gradient(160deg,#eafaf2 0%,#fffbe8 55%,#e6f7ee 100%);
+background-size:34px 34px,34px 34px,100% 100%;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button{font:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 16px 56px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b8a66,#12b886 55%,#38d9a9);
+border-radius:28px;color:#fff;padding:30px 24px 26px;box-shadow:var(--shadow)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.22;
+background:
+linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),
+linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);
+background-size:42px 42px}
+.hero>*{position:relative}
+.hero .tag{display:inline-block;background:var(--lemon);color:#5c4a00;font-weight:800;font-size:13px;
+padding:5px 12px;border-radius:999px;letter-spacing:.06em}
+.hero h1{margin:14px 0 8px;font-size:clamp(34px,8vw,56px);line-height:1.08;letter-spacing:.01em}
+.hero h1 .hl{color:var(--lemon)}
+.hero p{margin:0;max-width:560px;font-size:16px;line-height:1.65;color:#eafff5}
+.hero-route{margin-top:20px;max-width:640px}
+.hero-steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero-steps span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+padding:7px 13px;border-radius:999px;font-size:13.5px;font-weight:700}
+.hero-steps b{color:var(--lemon)}
+
+/* ---------- sections ---------- */
+section.card{background:var(--paper);border:1.5px solid var(--line);border-radius:24px;
+padding:22px 20px;margin-top:18px;box-shadow:0 4px 18px rgba(7,122,90,.07)}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sec-no{flex:0 0 auto;width:36px;height:36px;border-radius:12px;background:var(--lemon);
+display:grid;place-items:center;font-weight:900;font-size:18px;color:#5c4a00;transform:rotate(-4deg)}
+.sec-head h2{margin:0;font-size:22px}
+.sec-sub{margin:0 0 16px 48px;color:var(--ink2);font-size:14px;line-height:1.55}
+
+.group{margin-top:16px}
+.group-label{font-weight:800;font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.group-label .dot{width:9px;height:9px;border-radius:50%;background:var(--mint)}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.chips.c3{grid-template-columns:repeat(3,1fr)}
+.chip{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 6px 10px;
+text-align:center;transition:transform .12s,border-color .12s,background .12s;color:var(--ink)}
+.chip .ic{font-size:24px;line-height:1;display:block;margin-bottom:6px}
+.chip .t{font-weight:800;font-size:16px;display:block}
+.chip .d{font-size:12px;color:var(--ink2);display:block;margin-top:3px;line-height:1.4}
+.chip:active{transform:scale(.97)}
+.chip.sel{border-color:var(--mint);background:var(--mint-soft);box-shadow:inset 0 0 0 1px var(--mint)}
+.chip.sel .d{color:var(--mint-dark)}
+
+/* blind boxes */
+.boxes{display:flex;justify-content:center;gap:clamp(10px,4vw,34px);margin:26px 0 8px}
+.box-btn{background:none;border:0;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink2);font-size:13px;font-weight:700}
+.box{display:block;position:relative;width:clamp(78px,22vw,112px);height:clamp(78px,22vw,112px);transition:transform .15s}
+.box-btn:hover .box{transform:translateY(-4px) rotate(-2deg)}
+.box .body{position:absolute;inset:18% 4% 0;border-radius:14px;
+background:linear-gradient(150deg,#17c08e,#077a5a);box-shadow:0 12px 22px rgba(7,122,90,.28)}
+.box .lid{position:absolute;left:0;right:0;top:6%;height:24%;border-radius:10px;background:var(--lemon);
+box-shadow:0 4px 10px rgba(0,0,0,.12);transform-origin:12% 100%;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.box .ribbon{position:absolute;left:50%;top:6%;bottom:0;width:16%;transform:translateX(-50%);
+background:rgba(255,217,61,.85)}
+.box .q{position:absolute;inset:34% 0 0;display:grid;place-items:center;font-size:clamp(30px,8vw,42px);
+font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.box.b2 .body{background:linear-gradient(150deg,#ffd93d,#f5b921)}
+.box.b2 .lid{background:#12b886}.box.b2 .ribbon{background:rgba(18,184,134,.8)}.box.b2 .q{color:#5c4a00;text-shadow:none}
+.box.b3 .body{background:linear-gradient(150deg,#ff9a7a,#ff7a59)}
+.box.b3 .lid{background:#12b886}.box.b3 .ribbon{background:rgba(255,217,61,.9)}
+.box.shaking{animation:shake .55s ease-in-out infinite}
+.box.opened .lid{transform:rotate(-72deg) translate(-8px,-14px)}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg) translateY(-3px)}45%{transform:rotate(5deg)}70%{transform:rotate(-4deg) translateY(-2px)}}
+.burst{position:absolute;left:50%;top:22%;width:8px;height:8px;border-radius:50%;pointer-events:none;opacity:0}
+.burst.go{animation:burst .8s ease-out forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
+.open-hint{text-align:center;color:var(--ink2);font-size:14px;margin:4px 0 0}
+.big-btn{display:block;width:100%;margin-top:18px;border:0;border-radius:18px;padding:16px;
+background:linear-gradient(135deg,#0b8a66,#12b886);color:#fff;font-size:19px;font-weight:900;
+letter-spacing:.04em;box-shadow:0 10px 24px rgba(11,138,102,.35);transition:transform .12s}
+.big-btn:active{transform:scale(.985)}
+.big-btn:disabled{opacity:.6}
+
+/* ---------- result ---------- */
+#result{display:none}
+#result.show{display:block;animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.route-title{font-size:clamp(24px,5.5vw,34px);margin:2px 0 6px;line-height:1.25}
+.route-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.pill{background:var(--mint-soft);color:var(--mint-dark);font-weight:800;font-size:13.5px;
+padding:7px 13px;border-radius:999px}
+.pill.yellow{background:var(--lemon-soft);color:#7a5d00}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.sum{background:var(--mint-pale);border:1.5px dashed #a9dcc6;border-radius:16px;padding:14px 8px;text-align:center}
+.sum .v{font-size:clamp(19px,5vw,26px);font-weight:900;color:var(--mint-dark)}
+.sum .k{font-size:12.5px;color:var(--ink2);margin-top:3px;font-weight:700}
+
+.result-grid{margin-top:18px}
+.map-box{background:linear-gradient(160deg,#f2fbf6,#fffbe8);border:1.5px solid var(--line);
+border-radius:20px;padding:10px 6px 4px}
+.map-box svg{width:100%;height:auto;display:block}
+.pin{cursor:pointer}
+.pin circle.core{fill:#fff;stroke:var(--mint);stroke-width:3}
+.pin text{font-weight:900;fill:var(--mint-dark)}
+.pin.active circle.core{fill:var(--lemon);stroke:#e0a800}
+.pin.done circle.core{fill:var(--mint);stroke:var(--mint-dark)}
+.pin.done text{fill:#fff}
+.map-cap{text-align:center;font-size:12.5px;color:var(--ink2);padding:2px 8px 8px}
+
+.stops{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.stop{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;
+display:flex;gap:14px;transition:border-color .15s,background .15s}
+.stop.active{border-color:var(--lemon);background:#fffdf0;box-shadow:0 6px 18px rgba(224,168,0,.15)}
+.stop.done{border-color:#a9dcc6;background:var(--mint-pale)}
+.stop .num{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--mint);color:#fff;
+display:grid;place-items:center;font-weight:900;font-size:19px;position:relative}
+.stop.done .num{background:var(--lemon);color:#5c4a00}
+.stop .main{flex:1;min-width:0}
+.stop .kind{font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--mint)}
+.stop h3{margin:3px 0 6px;font-size:19px;line-height:1.35}
+.stop.done h3{text-decoration:line-through;text-decoration-color:#7fc9ab;text-decoration-thickness:2px}
+.stop .task{margin:0;font-size:14.5px;line-height:1.65;color:#33544a}
+.stop .task b{color:var(--mint-dark)}
+.stop .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fact{font-size:12.5px;font-weight:700;background:#f4f8f5;border:1px solid #e2efe8;
+padding:4px 10px;border-radius:999px;color:var(--ink2)}
+.fact.cost{background:var(--lemon-soft);border-color:#f2dd8a;color:#7a5d00}
+.check-btn{flex:0 0 auto;align-self:flex-start;border:2px solid var(--mint);background:#fff;color:var(--mint-dark);
+border-radius:999px;padding:9px 14px;font-weight:900;font-size:14px;min-height:44px;white-space:nowrap}
+.stop.done .check-btn{background:var(--mint);color:#fff}
+
+.progress-row{display:flex;align-items:center;gap:14px;margin-top:20px;background:var(--mint-pale);
+border-radius:16px;padding:14px 16px}
+.bar{flex:1;height:14px;background:#fff;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--lemon));
+border-radius:999px;transition:width .4s ease}
+.progress-row .txt{font-weight:900;font-size:15px;white-space:nowrap}
+#cheer{margin:12px 2px 0;font-size:15px;font-weight:700;color:var(--mint-dark);min-height:22px}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.act{border-radius:16px;padding:14px 10px;font-size:16px;font-weight:900;border:2px solid var(--mint);
+background:#fff;color:var(--mint-dark);transition:transform .12s}
+.act:active{transform:scale(.98)}
+.act.primary{background:var(--lemon);border-color:#e8bc00;color:#5c4a00}
+.act.wide{grid-column:1/-1;background:linear-gradient(135deg,#0b8a66,#12b886);color:#fff;border:0}
+
+.plan-card{margin-top:18px;border:2px dashed #a9dcc6;border-radius:18px;background:#fff;
+padding:16px;font-size:14.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word;
+font-family:inherit;color:#26463b}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+transform:translate(-50%,80px);background:var(--ink);color:#fff;font-weight:800;font-size:15px;
+padding:13px 22px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;
+transition:transform .3s,opacity .3s;z-index:50;pointer-events:none;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+footer{margin-top:26px;text-align:center;color:var(--ink2);font-size:13px;line-height:1.7;padding:0 10px}
+
+@media(min-width:820px){
+.wrap{padding:28px 24px 64px}
+.result-grid{display:grid;grid-template-columns:400px 1fr;gap:20px;align-items:start}
+.map-box{position:sticky;top:20px}
+.stops{margin-top:0}
+.actions{grid-template-columns:repeat(3,1fr)}
+.act.wide{grid-column:auto}
+}
+@media(max-width:430px){
+.chips{grid-template-columns:repeat(2,1fr)}
+.chips.c3{grid-template-columns:repeat(3,1fr)}
+.chip .d{display:none}
+.stop{padding:14px 12px;gap:10px}
+.check-btn{padding:8px 10px;font-size:13px}
+.sec-sub{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+*{animation-duration:.01ms!important;transition-duration:.01ms!important}
+html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 首屏 -->
+<header class="hero">
+<span class="tag">抖音小站 · 02</span>
+<h1>城市漫游<br><span class="hl">盲盒</span> 🎁</h1>
+<p>不用做攻略，也不用选城市。选好心情、时长和预算，开一个盲盒——它会给你拼出一条在任何城市都能走的漫游路线，照着打卡就行。</p>
+<svg class="hero-route" viewBox="0 0 640 74" aria-hidden="true">
+<path d="M14 58 C120 10, 210 70, 320 34 S 520 8, 622 40" fill="none" stroke="#ffd93d" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
+<g font-size="15" font-weight="900" text-anchor="middle">
+<circle cx="14" cy="58" r="13" fill="#fff"/><text x="14" y="63" fill="#077a5a">1</text>
+<circle cx="180" cy="42" r="13" fill="#fff"/><text x="180" y="47" fill="#077a5a">2</text>
+<circle cx="330" cy="33" r="13" fill="#fff"/><text x="330" y="38" fill="#077a5a">3</text>
+<circle cx="478" cy="24" r="13" fill="#fff"/><text x="478" y="29" fill="#077a5a">4</text>
+<circle cx="622" cy="40" r="15" fill="#ffd93d"/><text x="622" y="46" fill="#5c4a00">★</text>
+</g>
+</svg>
+<div class="hero-steps">
+<span><b>1</b> 三步选择</span><span><b>2</b> 开盲盒</span><span><b>3</b> 照路线打卡</span><span>约 1 分钟搞定</span>
+</div>
+</header>
+
+<!-- 三步选择 -->
+<section class="card" id="picker">
+<div class="sec-head"><span class="sec-no">1</span><h2>先选三样</h2></div>
+<p class="sec-sub">没有对错，凭今天的感觉选。路线会按你的选择重新组合。</p>
+
+<div class="group">
+<div class="group-label"><span class="dot"></span>今天是什么心情？</div>
+<div class="chips" data-group="mood">
+<button class="chip sel" data-val="relax"><span class="ic">🌿</span><span class="t">放松</span><span class="d">慢慢走，晒太阳</span></button>
+<button class="chip" data-val="lively"><span class="ic">🎉</span><span class="t">热闹</span><span class="d">人气与烟火气</span></button>
+<button class="chip" data-val="artsy"><span class="ic">🎨</span><span class="t">文艺</span><span class="d">看展与老建筑</span></button>
+<button class="chip" data-val="explore"><span class="ic">🧭</span><span class="t">探险</span><span class="d">钻小巷找惊喜</span></button>
+</div>
+</div>
+
+<div class="group">
+<div class="group-label"><span class="dot"></span>打算逛多久？</div>
+<div class="chips c3" data-group="duration">
+<button class="chip" data-val="1h"><span class="ic">⏱️</span><span class="t">1 小时</span><span class="d">微漫游</span></button>
+<button class="chip sel" data-val="half"><span class="ic">🌤️</span><span class="t">半天</span><span class="d">不紧不慢</span></button>
+<button class="chip" data-val="full"><span class="ic">🌇</span><span class="t">一整天</span><span class="d">从早到晚</span></button>
+</div>
+</div>
+
+<div class="group">
+<div class="group-label"><span class="dot"></span>预算多少？</div>
+<div class="chips c3" data-group="budget">
+<button class="chip" data-val="free"><span class="ic">¥0</span><span class="t">免费</span><span class="d">只花时间</span></button>
+<button class="chip sel" data-val="50"><span class="ic">🍜</span><span class="t">50 元内</span><span class="d">小吃自由</span></button>
+<button class="chip" data-val="200"><span class="ic">🎟️</span><span class="t">200 元内</span><span class="d">吃好玩好</span></button>
+</div>
+</div>
+
+<div class="boxes" id="boxes">
+<button class="box-btn" data-box="0" aria-label="打开第一个盲盒">
+<span class="box"><span class="body"></span><span class="ribbon"></span><span class="lid"></span><span class="q">?</span></span>盲盒 A
+</button>
+<button class="box-btn" data-box="1" aria-label="打开第二个盲盒">
+<span class="box b2"><span class="body"></span><span class="ribbon"></span><span class="lid"></span><span class="q">?</span></span>盲盒 B
+</button>
+<button class="box-btn" data-box="2" aria-label="打开第三个盲盒">
+<span class="box b3"><span class="body"></span><span class="ribbon"></span><span class="lid"></span><span class="q">?</span></span>盲盒 C
+</button>
+</div>
+<p class="open-hint">点任意一个盲盒打开它，或者——</p>
+<button class="big-btn" id="openBtn">🎁 随机开一个盲盒</button>
+</section>
+
+<!-- 结果 -->
+<section class="card" id="result" aria-live="polite">
+<div class="sec-head"><span class="sec-no">2</span><h2>你的漫游路线</h2></div>
+<h3 class="route-title" id="routeTitle"></h3>
+<div class="route-meta" id="routeMeta"></div>
+<div class="summary">
+<div class="sum"><div class="v" id="sumTime">—</div><div class="k" id="sumTimeNote">预计总时长（含步行）</div></div>
+<div class="sum"><div class="v" id="sumCost">—</div><div class="k">预计总花费</div></div>
+<div class="sum"><div class="v" id="sumStops">5 站</div><div class="k">打卡站点</div></div>
+</div>
+
+<div class="result-grid">
+<div class="map-box">
+<svg id="mapSvg" viewBox="0 0 380 460" role="img" aria-label="路线示意图">
+<!-- 街道底纹 -->
+<g stroke="#d8ecdf" stroke-width="14" stroke-linecap="round">
+<path d="M-10 90 H390"/><path d="M-10 230 H390"/><path d="M-10 370 H390"/>
+<path d="M80 -10 V470"/><path d="M200 -10 V470"/><path d="M315 -10 V470"/>
+</g>
+<path d="M-10 430 C90 390, 150 455, 250 425 S 360 400, 390 420" fill="none" stroke="#bfe6f5" stroke-width="20" stroke-linecap="round" opacity=".8"/>
+<g fill="#cdeeda">
+<rect x="96" y="106" width="88" height="108" rx="16"/>
+<rect x="216" y="246" width="84" height="108" rx="16"/>
+<rect x="16" y="246" width="48" height="108" rx="14"/>
+</g>
+<g font-size="13" fill="#5d8a76" font-weight="700">
+<text x="112" y="150">🌳 公园</text>
+<text x="232" y="290">🏘️ 街区</text>
+<text x="286" y="440">〜 河 〜</text>
+</g>
+<path id="routePath" d="M60 396 C40 300, 150 320, 168 248 C184 184, 96 176, 118 112 C136 60, 250 84, 292 52"
+fill="none" stroke="#0fa47a" stroke-width="5" stroke-dasharray="1 13" stroke-linecap="round"/>
+<g id="pins"></g>
+</svg>
+<p class="map-cap">示意地图 · 点圆圈可以定位到对应站点</p>
+</div>
+
+<div>
+<ol class="stops" id="stops"></ol>
+<div class="progress-row">
+<span class="txt" id="progressTxt">已打卡 0 / 5</span>
+<div class="bar"><i id="progressBar"></i></div>
+<span style="font-size:20px" id="progressIcon">🚶</span>
+</div>
+<p id="cheer"></p>
+</div>
+</div>
+
+<div class="sec-head" style="margin-top:26px"><span class="sec-no">3</span><h2>漫游计划卡</h2></div>
+<p class="sec-sub">复制下来发给朋友，或者下载保存，出发时照着走。</p>
+<div class="plan-card" id="planCard"></div>
+<div class="actions">
+<button class="act primary" id="copyBtn">📋 复制计划卡</button>
+<button class="act" id="downloadBtn">⬇️ 下载计划卡</button>
+<button class="act wide" id="rerollBtn">🎲 不满意？换一条路线</button>
+</div>
+</section>
+
+<footer>
+路线是通用模板，不绑定具体城市——把每一站换成你身边的同类地点就能走。<br>
+花费与时长为估算，实际以现场为准。祝漫游愉快 🌿
+</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var state = { mood:"relax", duration:"half", budget:"50", route:null, done:{}, count:0, opening:false};
+
+var MOODS = { relax:"放松", lively:"热闹", artsy:"文艺", explore:"探险"};
+var DURATIONS = { "1h":"1 小时", half:"半天", full:"一整天"};
+var BUDGETS = { free:"免费", "50":"50 元内", "200":"200 元内"};
+
+/* ---------- 内容池：全部是通用地点类型，不写死城市与店名 ---------- */
+var POOLS = {
+start: {
+relax:["公园入口的长椅","河边步道的起点","大树下的石凳","社区小广场的台阶"],
+lively:["地铁站出口的广场","公交站旁的街角","商场门口的喷泉边","夜市入口的牌坊下"],
+artsy:["图书馆的台阶上","美术馆门口的草坪","老剧院的海报墙前","书店橱窗外"],
+explore:["老街牌坊下面","天桥的最高点","巷口的老槐树下","旧车站的站前广场"]
+},
+block: {
+relax:["梧桐树影街区","河畔慢行步道","老小区花园小径","湖边环湖路"],
+lively:["烟火气菜市场周边","小吃摊扎堆的街巷","人气步行街","老字号扎堆的商业街"],
+artsy:["青砖老建筑街区","涂鸦墙小巷","旧厂房改造的文创区","独立小店一条街"],
+explore:["七拐八绕的老巷子","城墙根下的小路","铁路旁的秘密小径","山坡上的居民区台阶路"]
+},
+food: {
+relax:["街角的豆浆油条摊","公园边的茶水铺","巷子里的手工面馆","现烤红薯的小推车"],
+lively:["排队最长的那家小吃摊","菜市场里的熟食档口","夜市的烧烤摊区","老街的糕点铺子"],
+artsy:["带院子的咖啡小馆","手作面包房","茶馆的靠窗位","甜品小店的招牌款"],
+explore:["藏在居民楼一层的小馆子","菜市场深处的面摊","桥洞下的小吃车","本地人扎堆的早餐店"]
+},
+photo: {
+relax:["桥上回望河面的位置","树影斑驳的白墙前","长椅与落叶的角落","湖面倒影的岸边"],
+lively:["霓虹招牌最密的路口","人潮与老街同框的机位","夜市灯串下面","喷泉水花前"],
+artsy:["老建筑的拱形门洞","彩色涂鸦墙正前方","旋转楼梯的俯拍点","橱窗倒影与街景同框处"],
+explore:["巷子尽头透光的出口","爬满藤蔓的旧墙边","天桥上俯瞰车流的位置","台阶最高处回望老城"]
+},
+finish: {
+relax:["看日落的河边长椅","公园草坪的野餐角","安静的街心花园","大树下的秋千旁"],
+lively:["广场舞的队伍边上","夜市的最后一排摊位","灯火通明的观景台","街头艺人表演的空地"],
+artsy:["书店的留言墙前","美术馆外的雕塑旁","老电影院的散场口","文创店的明信片架前"],
+explore:["地图上没标的小观景台","老城墙的登高口","巷子深处的小庙/祠堂前","城市制高点的栏杆边"]
+}
+};
+
+var TASKS = {
+start:["先深呼吸三次，拍一张出发时的天空，记住现在的光线。","给今天的漫游起个名字，写在手机备忘录第一行。","观察周围 1 分钟，找出 3 种不同的绿色（或你喜欢的颜色）。","和出发点合个影——这是今天故事的第一页。"],
+block:["慢慢走完整条街，数一数你路过了几棵大树。","找一家从没进过的小店，进去逛 3 分钟再出来。","收集 3 个细节拍照：门牌、招牌、墙角的小花。","跟着本地人的脚步走一段，看看他们去哪儿。","留意街边的声音：鸟叫、叫卖、车铃，各记一个。"],
+food:["点一份招牌的，拍下来再吃——先喂手机，后喂自己。","问问摊主/店员：你们这儿什么卖得最好？就点那个。","选一样没吃过的口味，认真尝完，给它打个分（1–5 分）。","把这一口的味道用一句话记下来，晚上发朋友圈用。"],
+photo:["拍一张不用滤镜的照片，只靠找角度和光线。","拍三张：远景、中景、一个小特写，拼成一组。","找一个前景（树叶/栏杆/门框），拍出层次感。","等一个路人走进画面再按快门，故事感拉满。","用影子当主角，拍一张只有影子的照片。"],
+finish:["坐下来 5 分钟，什么都不做，只看天色慢慢变。","选出今天最喜欢的一张照片，设成手机壁纸。","在备忘录写下今天的一个小发现，一句话就够。","回头望一眼来时的路，给这次漫游画个句号。","许个小愿望，下次漫游想去哪种地方？"]
+};
+
+var TITLES = {
+relax:["慢下来的一天","晒太阳漫游线","城市深呼吸路线","发呆友好型路线"],
+lively:["烟火气大满贯","热闹收集路线","人气打卡线","逛吃逛吃路线"],
+artsy:["文艺青年散步线","老建筑与咖啡","出片率拉满路线","小众审美漫游"],
+explore:["城市探险小分队","钻巷子大冒险","地图边缘路线","宝藏角落搜寻线"]
+};
+
+var KIND_LABEL = { start:"出发点", block:"街区漫步", food:"美食补给", photo:"拍照点", finish:"收尾"};
+var KIND_ICON = { start:"📍", block:"🏘️", food:"🍜", photo:"📸", finish:"🌇"};
+var ORDER = ["start","block","food","photo","finish"];
+var PIN_POS = [[60,396],[150,292],[178,212],[118,112],[292,52]];
+
+/* 时长（分钟/站）与步行预留 */
+var TIMES = {
+"1h": { stops:[5,15,12,10,8], walk:10, label:"约 1 小时"},
+half: { stops:[15,55,40,35,30], walk:35, label:"约 3.5 小时"},
+full: { stops:[25,90,70,80,60], walk:75, label:"约 6.5–7 小时"}
+};
+/* 花费模板（元/站），按预算档位，保证总和不超预算 */
+var COSTS = {
+free: [[0,0,0,0,0]],
+"50": [[0,0,18,0,8],[0,10,22,0,0],[5,0,25,0,10],[0,0,15,0,12],[0,8,20,0,6]],
+"200":[[10,35,60,0,30],[0,50,75,20,25],[10,40,55,0,45],[0,30,85,30,20],[10,45,65,15,35]]
+};
+var COST_NOTE = {
+free:["免费","免费","自带水/只逛不买","免费","免费"],
+"50":["免费","小纪念品可选","小吃一份","免费","饮品/小吃"],
+"200":["交通","门票/小物","正餐一顿","道具/打印照片","茶点/纪念品"]
+};
+
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)];}
+function shufflePick(arr, exclude){
+var pool = arr.filter(function(x){ return x!== exclude;});
+return pick(pool.length? pool: arr);
+}
+
+function generate(){
+var mood = state.mood;
+var costs = pick(COSTS[state.budget]).slice();
+var times = TIMES[state.duration];
+var stops = ORDER.map(function(kind, i){
+return {
+kind: kind,
+place: pick(POOLS[kind][mood]),
+task: pick(TASKS[kind]),
+minutes: times.stops[i],
+cost: costs[i],
+costNote: COST_NOTE[state.budget][i]
+};
+});
+var totalCost = costs.reduce(function(a,b){return a+b;},0);
+var totalMin = times.stops.reduce(function(a,b){return a+b;},0) + times.walk;
+return {
+title: pick(TITLES[mood]),
+stops: stops, totalCost: totalCost, totalMin: totalMin,
+timeLabel: times.label, walk: times.walk
+};
+}
+
+/* ---------- 选择 chips ---------- */
+document.querySelectorAll("[data-group]").forEach(function(groupEl){
+var key = groupEl.getAttribute("data-group");
+groupEl.querySelectorAll(".chip").forEach(function(chip){
+chip.addEventListener("click", function(){
+groupEl.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("sel");});
+chip.classList.add("sel");
+state[key] = chip.getAttribute("data-val");
+});
+});
+});
+
+/* ---------- 开盲盒 ---------- */
+var boxes = Array.prototype.slice.call(document.querySelectorAll(".box-btn .box"));
+var openBtn = document.getElementById("openBtn");
+
+function burst(boxEl){
+var colors = ["#ffd93d","#12b886","#ff7a59","#4dabf7","#ff8fab"];
+for (var i=0;i<16;i++){
+var s = document.createElement("span");
+s.className = "burst";
+var ang = (Math.PI*2*i)/16 + Math.random()*0.4;
+var dist = 55 + Math.random()*55;
+s.style.setProperty("--dx", Math.cos(ang)*dist + "px");
+s.style.setProperty("--dy", (Math.sin(ang)*dist - 30) + "px");
+s.style.background = colors[i % colors.length];
+boxEl.appendChild(s);
+requestAnimationFrame(function(el){ return function(){ el.classList.add("go");};}(s));
+setTimeout(function(el){ return function(){ el.remove();};}(s), 900);
+}
+}
+
+function openBox(idx){
+if (state.opening) return;
+state.opening = true;
+openBtn.disabled = true;
+openBtn.textContent = "🎁 盲盒开启中…";
+boxes.forEach(function(b){ b.classList.remove("opened");});
+var box = boxes[idx];
+box.classList.add("shaking");
+setTimeout(function(){
+box.classList.remove("shaking");
+box.classList.add("opened");
+burst(box);
+state.route = generate();
+state.done = {};
+state.count += 1;
+render();
+setTimeout(function(){
+document.getElementById("result").scrollIntoView({behavior:"smooth", block:"start"});
+state.opening = false;
+openBtn.disabled = false;
+openBtn.textContent = "🎁 再开一个盲盒";
+}, 350);
+}, 750);
+}
+
+document.querySelectorAll(".box-btn").forEach(function(btn){
+btn.addEventListener("click", function(){ openBox(parseInt(btn.getAttribute("data-box"),10));});
+});
+openBtn.addEventListener("click", function(){ openBox(Math.floor(Math.random()*3));});
+document.getElementById("rerollBtn").addEventListener("click", function(){
+openBox(Math.floor(Math.random()*3));
+document.getElementById("picker").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* ---------- 渲染 ---------- */
+var $ = function(id){ return document.getElementById(id);};
+
+function fmtTime(min){
+if (min < 60) return min + " 分钟";
+var h = Math.floor(min/60), m = min % 60;
+return m? h + " 小时 " + m + " 分": h + " 小时";
+}
+
+function render(){
+var r = state.route;
+$("result").classList.add("show");
+$("routeTitle").textContent = "「" + r.title + "」";
+$("routeMeta").innerHTML =
+'<span class="pill">' + MOODS[state.mood] + '心情</span>' +
+'<span class="pill">' + DURATIONS[state.duration] + '</span>' +
+'<span class="pill yellow">预算 ' + BUDGETS[state.budget] + '</span>' +
+'<span class="pill">第 ' + state.count + ' 条路线</span>';
+$("sumTime").textContent = r.timeLabel;
+    $("sumTimeNote").textContent = "预计总时长（含站间步行约 " + r.walk + " 分钟）";
+$("sumCost").textContent = r.totalCost === 0? "0 元": "约 " + r.totalCost + " 元";
+$("sumStops").textContent = r.stops.length + " 站";
+
+/* 地图 pins */
+var pinsHtml = "";
+r.stops.forEach(function(s, i){
+var p = PIN_POS[i];
+pinsHtml += '<g class="pin" data-i="' + i + '" tabindex="0" role="button" aria-label="第' + (i+1) + '站 ' + s.place + '">' +
+'<circle cx="' + p[0] + '" cy="' + p[1] + '" r="21" fill="rgba(255,217,61,.35)"/>' +
+'<circle class="core" cx="' + p[0] + '" cy="' + p[1] + '" r="16"/>' +
+'<text x="' + p[0] + '" y="' + (p[1]+6) + '" text-anchor="middle" font-size="17">' + (i+1) + '</text></g>';
+});
+$("pins").innerHTML = pinsHtml;
+document.querySelectorAll(".pin").forEach(function(pin){
+pin.addEventListener("click", function(){ highlight(parseInt(pin.getAttribute("data-i"),10), true);});
+});
+
+/* 站点卡片 + 打卡 */
+$("stops").innerHTML = r.stops.map(function(s, i){
+return '<li class="stop" id="stop-' + i + '">' +
+'<div class="num">' + (i+1) + '</div>' +
+'<div class="main">' +
+'<div class="kind">' + KIND_ICON[s.kind] + ' ' + KIND_LABEL[s.kind] + '</div>' +
+'<h3>' + s.place + '</h3>' +
+'<p class="task"><b>小任务：</b>' + s.task + '</p>' +
+'<div class="facts">' +
+'<span class="fact">⏱️ 停留约 ' + s.minutes + ' 分钟</span>' +
+'<span class="fact cost">' + (s.cost === 0? "免费": "约 " + s.cost + " 元") + ' · ' + s.costNote + '</span>' +
+'</div>' +
+'</div>' +
+'<button class="check-btn" data-i="' + i + '" aria-pressed="false">打卡</button>' +
+'</li>';
+}).join("");
+
+document.querySelectorAll(".check-btn").forEach(function(btn){
+btn.addEventListener("click", function(){
+var i = parseInt(btn.getAttribute("data-i"),10);
+state.done[i] =!state.done[i];
+syncProgress();
+});
+});
+
+$("planCard").textContent = planText();
+syncProgress();
+}
+
+function highlight(i, scroll){
+document.querySelectorAll(".stop").forEach(function(el, j){
+el.classList.toggle("active", j === i);
+});
+document.querySelectorAll(".pin").forEach(function(el, j){
+el.classList.toggle("active", j === i);
+});
+if (scroll){
+var el = $("stop-" + i);
+if (el) el.scrollIntoView({behavior:"smooth", block:"center"});
+}
+}
+
+var CHEERS = ["出发！第一站见 🚶","开张啦，继续往前走 🌿","节奏不错，慢慢逛 ☀️","过半了，风景在后头 🌤️","只差最后一站啦 🎈","全部打卡完成！今天这条路线，你走出了自己的版本 🏆"];
+function syncProgress(){
+var total = state.route? state.route.stops.length: 5;
+var doneCount = Object.keys(state.done).filter(function(k){ return state.done[k];}).length;
+document.querySelectorAll(".stop").forEach(function(el, i){
+var done =!!state.done[i];
+el.classList.toggle("done", done);
+var btn = el.querySelector(".check-btn");
+btn.textContent = done? "✓ 已打卡": "打卡";
+btn.setAttribute("aria-pressed", done? "true": "false");
+});
+document.querySelectorAll(".pin").forEach(function(el, i){
+el.classList.toggle("done",!!state.done[i]);
+var t = el.querySelector("text");
+if (t) t.textContent = state.done[i]? "✓": String(i+1);
+});
+$("progressTxt").textContent = "已打卡 " + doneCount + " / " + total;
+$("progressBar").style.width = (doneCount/total*100) + "%";
+$("progressIcon").textContent = doneCount === total? "🏆": (doneCount >= 3? "🌇": "🚶");
+$("cheer").textContent = CHEERS[Math.min(doneCount, CHEERS.length-1)];
+if (state.route) $("planCard").textContent = planText();
+}
+
+function planText(){
+var r = state.route;
+var lines = [];
+lines.push("🎁 城市漫游盲盒 · 「" + r.title + "」");
+lines.push(MOODS[state.mood] + "心情 · " + DURATIONS[state.duration] + " · 预算" + BUDGETS[state.budget] +
+"（预计 " + r.timeLabel + "，含站间步行约 " + r.walk + " 分钟；约 " + r.totalCost + " 元）");
+lines.push("——————————");
+r.stops.forEach(function(s, i){
+var mark = state.done[i]? "✅": "⬜";
+lines.push(mark + " 第" + (i+1) + "站（" + KIND_LABEL[s.kind] + "）" + s.place);
+lines.push(" 任务：" + s.task);
+lines.push(" 约 " + s.minutes + " 分钟 · " + (s.cost === 0? "免费": "约 " + s.cost + " 元"));
+});
+lines.push("——————————");
+lines.push("把每一站换成你身边的同类地点，就能出发。祝漫游愉快 🌿");
+return lines.join("\n");
+}
+
+/* ---------- 复制 / 下载 ---------- */
+var toastTimer = null;
+function toast(msg){
+var t = $("toast");
+t.textContent = msg;
+t.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ t.classList.remove("show");}, 2400);
+}
+$("copyBtn").addEventListener("click", function(){
+var text = planText();
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try { document.execCommand("copy"); toast("📋 计划卡已复制，去发给朋友吧");}
+catch(e){ toast("复制没成功，长按计划卡手动复制一下");}
+ta.remove();
+}
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){
+toast("📋 计划卡已复制，去发给朋友吧");
+}, fallback);
+} else fallback();
+});
+$("downloadBtn").addEventListener("click", function(){
+var blob = new Blob([planText()], {type:"text/plain;charset=utf-8"});
+var a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "城市漫游计划卡.txt";
+document.body.appendChild(a); a.click(); a.remove();
+setTimeout(function(){ URL.revokeObjectURL(a.href);}, 2000);
+toast("⬇️ 计划卡已下载");
+});
+})();
+</script>
+</body>
+</html>

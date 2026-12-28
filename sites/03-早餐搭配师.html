@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>早餐搭配师 · 抖音小站03</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#FFF6E9;--card:#FFFDF8;--ink:#3D2A1A;--muted:#8A6F57;--line:#F0DEC8;
+  --orange:#F26D21;--orange2:#FF9A3D;--red:#E8452C;--green:#3E9B4F;--yellow:#FFC53D;
+  --shadow:0 10px 28px rgba(160,90,20,.13);--r:20px;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+button{font:inherit;cursor:pointer;border:0;min-height:44px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(150deg,#FF8A2A 0%,#F26D21 55%,#E8452C 100%);color:#fff;padding:30px 0 58px}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.hero:before{width:260px;height:260px;right:-90px;top:-110px}
+.hero:after{width:150px;height:150px;left:-60px;bottom:-70px}
+.hero .wrap{position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);
+  padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.hero h1{font-size:42px;line-height:1.12;margin:16px 0 10px;letter-spacing:.5px}
+.hero p{margin:0;font-size:16px;line-height:1.65;opacity:.96;max-width:520px}
+.hero-foods{font-size:34px;letter-spacing:8px;margin-top:18px}
+.steps-strip{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.steps-strip span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+
+/* ---------- plate ---------- */
+.plate-card{margin-top:-38px;position:relative;z-index:2;background:var(--card);border:1px solid var(--line);
+  border-radius:26px;box-shadow:var(--shadow);padding:20px 18px 16px}
+.plate-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.plate-head h2{margin:0;font-size:19px}
+.count-pill{background:#FFF0DC;color:#B44E08;font-weight:800;border-radius:999px;padding:6px 12px;font-size:14px}
+.plate-zone{display:flex;justify-content:center;padding:14px 0 6px}
+.plate{position:relative;width:min(300px,78vw);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,#FFFFFF 0 52%,#FFF3E0 53% 68%,#FFE3C2 69% 100%);
+  border:6px solid #FFD9AE;box-shadow:inset 0 0 0 2px #FFF8EC,0 14px 30px rgba(180,100,20,.18)}
+.plate-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:var(--muted);font-size:13px;line-height:1.5;width:110px}
+.plate-center b{display:block;font-size:24px;color:var(--orange)}
+.plate-item{position:absolute;transform:translate(-50%,-50%);text-align:center;width:76px;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.plate-item .e{font-size:40px;line-height:1;display:block;filter:drop-shadow(0 4px 5px rgba(120,60,0,.25))}
+.plate-item .n{display:inline-block;margin-top:2px;background:rgba(255,253,248,.92);border:1px solid var(--line);
+  font-size:11px;font-weight:700;border-radius:999px;padding:2px 7px}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.3);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.cat-dots{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cat-dot{font-size:13px;font-weight:700;color:#B99B7C;background:#FBF1E2;border:1px dashed #EAD3B4;border-radius:999px;padding:6px 11px}
+.cat-dot.on{color:#1E6B2E;background:#E4F5E2;border:1px solid #A9DCA6}
+.plate-tip{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 2px}
+
+/* ---------- sections ---------- */
+section{margin-top:26px}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.sec-num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;font-size:15px;transform:translateY(4px)}
+.sec-head h2{margin:0;font-size:21px}
+.sec-sub{color:var(--muted);font-size:14px;margin:0 0 14px 38px;line-height:1.6}
+.cat-title{font-size:15px;font-weight:800;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.cat-title small{color:var(--muted);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}
+.food{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 8px 11px;
+  text-align:center;transition:transform .12s,border-color .12s,background .12s;min-height:118px}
+.food:active{transform:scale(.96)}
+.food .e{font-size:38px;line-height:1.15;display:block}
+.food .n{font-weight:800;font-size:15px;margin-top:5px}
+.food .k{color:var(--muted);font-size:12px;margin-top:3px}
+.food .tag{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:#9A6A2F;background:#FFF0DC;border-radius:999px;padding:2px 8px}
+.food.sel{border-color:var(--orange);background:#FFF1DE;box-shadow:0 6px 16px rgba(242,109,33,.22)}
+.food .check{position:absolute;top:7px;right:7px;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#fff;
+  font-size:14px;font-weight:800;display:none;align-items:center;justify-content:center}
+.food.sel .check{display:inline-flex}
+
+/* ---------- result ---------- */
+.result{display:none;background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:22px 18px}
+.result.show{display:block;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.combo-name{font-size:26px;font-weight:900;line-height:1.3;margin:0}
+.combo-sub{color:var(--muted);margin:6px 0 0;font-size:14px;line-height:1.6}
+.score-row{display:flex;gap:16px;align-items:center;margin:18px 0;flex-wrap:wrap}
+.ring{position:relative;width:118px;height:118px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .val b{font-size:34px;line-height:1;color:var(--orange)}
+.ring .val span{font-size:12px;color:var(--muted);margin-top:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;min-width:210px}
+.stat{background:#FFF6E9;border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center}
+.stat b{font-size:21px;display:block}
+.stat span{font-size:12px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:540px){.two{grid-template-columns:1fr}}
+.box{border-radius:18px;padding:14px 16px}
+.box.good{background:#EDF8EA;border:1px solid #BFE6B8}
+.box.gap{background:#FFF3E0;border:1px solid #FFD9AE}
+.box h3{margin:0 0 8px;font-size:15px}
+.box ul{margin:0;padding-left:18px;line-height:1.75;font-size:14px}
+.meter{margin-top:16px}
+.meter-row{display:flex;align-items:center;gap:10px;font-size:13px;margin-top:9px}
+.meter-row label{width:64px;flex:none;font-weight:700}
+.bar{flex:1;height:10px;background:#F6E7D2;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--yellow),var(--orange));transition:width .7s ease}
+.meter-row output{width:66px;flex:none;text-align:right;color:var(--muted)}
+
+/* ---------- steps + timer ---------- */
+.cook{display:none}
+.cook.show{display:block}
+.step-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.step-list li{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;line-height:1.65;font-size:15px}
+.step-list .no{flex:none;width:30px;height:30px;border-radius:50%;background:#FFF0DC;color:#B44E08;font-weight:900;
+  display:inline-flex;align-items:center;justify-content:center}
+.step-list b{display:block}
+.timer-card{margin-top:14px;background:linear-gradient(140deg,#3D2A1A,#5C3A1E);color:#FFF3E2;border-radius:22px;padding:20px 18px;text-align:center}
+.timer-card h3{margin:0;font-size:16px}
+.timer-time{font-size:56px;font-weight:900;letter-spacing:2px;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.timer-bar{height:8px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden;margin:10px 0 16px}
+.timer-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--yellow),var(--orange2));border-radius:999px}
+.timer-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{border-radius:999px;padding:12px 22px;font-weight:800;font-size:15px;transition:transform .12s,opacity .12s}
+.btn:active{transform:scale(.96)}
+.btn-main{background:linear-gradient(135deg,var(--orange2),var(--red));color:#fff;box-shadow:0 8px 20px rgba(232,69,44,.35)}
+.btn-ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn-dark{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------- card ---------- */
+.share{display:none}
+.share.show{display:block}
+.breakfast-card{background:linear-gradient(160deg,#FFFDF8,#FFF1DE);border:2px dashed #F2B879;border-radius:24px;padding:22px 20px;text-align:center}
+.breakfast-card .emojis{font-size:44px;letter-spacing:6px;line-height:1.3}
+.breakfast-card h3{margin:8px 0 4px;font-size:22px}
+.breakfast-card p{margin:4px 0;color:var(--muted);font-size:14px;line-height:1.7;white-space:pre-line}
+.card-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.card-actions .btn{flex:1;min-width:140px}
+.disclaimer{color:#A98A6C;font-size:12px;line-height:1.7;margin:22px 4px 0;text-align:center}
+
+/* ---------- sticky bar ---------- */
+.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,246,233,.94);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.actionbar .inner{max-width:760px;margin:0 auto;display:flex;gap:9px}
+.actionbar .btn{padding:13px 10px;white-space:nowrap}
+@media(max-width:480px){.actionbar .btn{font-size:14px;padding:13px 6px}#btnGenerate{font-size:15px!important}}
+#btnGenerate{flex:1.6;font-size:16px}
+#btnRandom,#btnClear{flex:1}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);background:#3D2A1A;color:#FFF3E2;
+  padding:12px 20px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:30;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">🍞 抖音小站 03 · 技能学习</span>
+    <h1>早餐搭配师</h1>
+    <p>早上不知道吃什么？从食材库里点选 <b>4–6 样</b>，放进你的餐盘，我来帮你算热量、看均衡、补短板，再给出 5 分钟能做完的步骤。</p>
+    <div class="hero-foods" aria-hidden="true">🍞🥚🥑🍅🥛</div>
+    <div class="steps-strip">
+      <span>① 点选食材</span><span>② 生成搭配</span><span>③ 跟着做</span><span>④ 复制早餐卡</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 餐盘 -->
+  <div class="plate-card" aria-live="polite">
+    <div class="plate-head">
+      <h2>🍽️ 我的餐盘</h2>
+      <span class="count-pill" id="countPill">已选 0 / 6 样</span>
+    </div>
+    <div class="plate-zone">
+      <div class="plate" id="plate">
+        <div class="plate-center" id="plateCenter"><b>0 kcal</b>点下方食材<br>放进餐盘</div>
+      </div>
+    </div>
+    <div class="cat-dots" id="catDots"></div>
+    <p class="plate-tip" id="plateTip">小窍门：主食 + 蛋白 + 蔬果 + 饮品，四类齐全更容易吃得均衡。</p>
+  </div>
+
+  <!-- 食材库 -->
+  <section id="library">
+    <div class="sec-head"><span class="sec-num">1</span><h2>点选食材</h2></div>
+    <p class="sec-sub">选 4–6 样即可。再点一次可以取消。热量为常见一份的大致估算。</p>
+    <div id="foodGroups"></div>
+  </section>
+
+  <!-- 结果 -->
+  <section id="resultSec">
+    <div class="sec-head"><span class="sec-num">2</span><h2>你的搭配报告</h2></div>
+    <p class="sec-sub">选好后点底部「生成搭配」，这里会出现均衡分和建议。</p>
+    <div class="result" id="result">
+      <p class="combo-name" id="comboName"></p>
+      <p class="combo-sub" id="comboSub"></p>
+      <div class="score-row">
+        <div class="ring">
+          <svg width="118" height="118" viewBox="0 0 118 118">
+            <circle cx="59" cy="59" r="50" fill="none" stroke="#F6E7D2" stroke-width="12"/>
+            <circle id="ringFg" cx="59" cy="59" r="50" fill="none" stroke="#F26D21" stroke-width="12"
+              stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="314.2" style="transition:stroke-dashoffset .9s ease"/>
+          </svg>
+          <div class="val"><b id="scoreVal">0</b><span>营养均衡分</span></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="statKcal">0</b><span>总热量 kcal</span></div>
+          <div class="stat"><b id="statProtein">0g</b><span>蛋白质约</span></div>
+          <div class="stat"><b id="statFiber">0g</b><span>膳食纤维约</span></div>
+        </div>
+      </div>
+      <div class="two">
+        <div class="box good"><h3>✅ 这套的优点</h3><ul id="goodList"></ul></div>
+        <div class="box gap"><h3>🔧 还可以补</h3><ul id="gapList"></ul></div>
+      </div>
+      <div class="meter" id="meters"></div>
+    </div>
+  </section>
+
+  <!-- 制作 -->
+  <section class="cook" id="cookSec">
+    <div class="sec-head"><span class="sec-num">3</span><h2>跟着做 · 约 5 分钟</h2></div>
+    <p class="sec-sub">步骤会按你选的食材自动生成，边做边开倒计时。</p>
+    <ol class="step-list" id="stepList"></ol>
+    <div class="timer-card">
+      <h3>⏱️ 5 分钟倒计时</h3>
+      <div class="timer-time" id="timerTime">05:00</div>
+      <div class="timer-bar"><i id="timerBar"></i></div>
+      <div class="timer-btns">
+        <button class="btn btn-main" id="btnTimerToggle">▶ 开始计时</button>
+        <button class="btn btn-dark" id="btnTimerReset">↺ 重置</button>
+      </div>
+      <p id="timerMsg" style="margin:12px 0 0;font-size:13px;opacity:.85">热主食、煮蛋这类需要等待的，先开火再备其他食材。</p>
+    </div>
+  </section>
+
+  <!-- 早餐卡 -->
+  <section class="share" id="shareSec">
+    <div class="sec-head"><span class="sec-num">4</span><h2>我的早餐卡</h2></div>
+    <p class="sec-sub">复制下来发给朋友，或下载成图片存到相册，明天照着吃。</p>
+    <div class="breakfast-card">
+      <div class="emojis" id="cardEmojis"></div>
+      <h3 id="cardName"></h3>
+      <p id="cardText"></p>
+    </div>
+    <div class="card-actions">
+      <button class="btn btn-main" id="btnCopy">📋 复制早餐卡</button>
+      <button class="btn btn-ghost" id="btnDownload">⬇️ 下载图片卡</button>
+    </div>
+  </section>
+
+  <p class="disclaimer">热量、蛋白质与纤维均为常见份量的大致估算，仅供日常搭配参考，不构成医疗或营养治疗建议；<br>如有特殊饮食需求，请咨询专业医生或营养师。</p>
+</main>
+
+<div class="actionbar">
+  <div class="inner">
+    <button class="btn btn-ghost" id="btnClear">清空重配</button>
+    <button class="btn btn-ghost" id="btnRandom">🎲 随机一套</button>
+    <button class="btn btn-main" id="btnGenerate">生成搭配 →</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ---------------- 数据：22 种食材 ----------------
+   kcal 热量估算 / p 蛋白质g / f 膳食纤维g / cat 分类 */
+var CATS = [
+  {id:"staple", name:"主食", icon:"🍞", hint:"提供能量，选 1 样打底"},
+  {id:"protein",name:"蛋白", icon:"🥚", hint:"更抗饿，选 1–2 样"},
+  {id:"veg",    name:"蔬果", icon:"🥗", hint:"补纤维和维生素，选 1–2 样"},
+  {id:"drink",  name:"饮品", icon:"🥛", hint:"补水，选 1 样"}
+];
+var FOODS = [
+  {id:"toast",  e:"🍞", n:"全麦吐司", cat:"staple", kcal:160, p:6,  f:4, tag:"高纤维", cook:"吐司放平底锅小火烘 1 分钟，两面微焦更香"},
+  {id:"oat",    e:"🥣", n:"燕麦粥",   cat:"staple", kcal:180, p:6,  f:5, tag:"饱腹感强", cook:"燕麦加热水或热牛奶，焖 3 分钟搅匀"},
+  {id:"corn",   e:"🌽", n:"玉米",     cat:"staple", kcal:130, p:4,  f:3, tag:"粗粮", cook:"玉米带皮微波 3 分钟，或提前煮好冷藏"},
+  {id:"sweetpotato",e:"🍠",n:"红薯",   cat:"staple", kcal:140, p:2,  f:4, tag:"粗粮", cook:"红薯微波 4 分钟，捏起来软了即可"},
+  {id:"bun",    e:"🥟", n:"菜肉包子", cat:"staple", kcal:230, p:8,  f:2, tag:"顶饱", cook:"包子蒸 5 分钟，或表面洒水微波 1 分钟"},
+  {id:"riceball",e:"🍙",n:"饭团",     cat:"staple", kcal:220, p:5,  f:2, tag:"方便带走", cook:"饭团微波 40 秒，趁热吃口感最好"},
+  {id:"egg",    e:"🥚", n:"水煮蛋",   cat:"protein",kcal:70,  p:6,  f:0, tag:"优质蛋白", cook:"冷水下蛋，水开后煮 7 分钟，捞出过凉水好剥壳"},
+  {id:"teaegg", e:"🍳", n:"煎蛋",     cat:"protein",kcal:90,  p:6,  f:0, tag:"现煎现吃", cook:"平底锅少油，中小火煎 2 分钟，边缘微焦"},
+  {id:"chicken",e:"🍗", n:"鸡胸肉",   cat:"protein",kcal:150, p:28, f:0, tag:"高蛋白", cook:"即食鸡胸撕成条，或切片微波 1 分钟加热"},
+  {id:"cheese", e:"🧀", n:"奶酪片",   cat:"protein",kcal:90,  p:5,  f:0, tag:"补钙", cook:"奶酪片直接铺在热吐司上，余温就能融化"},
+  {id:"yogurt", e:"🍶", n:"无糖酸奶", cat:"protein",kcal:100, p:8,  f:0, tag:"无糖", cook:"酸奶提前一晚放冷藏，早上直接开盖"},
+  {id:"shrimp", e:"🍤", n:"虾仁",     cat:"protein",kcal:60,  p:12, f:0, tag:"低脂高蛋白", cook:"虾仁水开下锅烫 1 分钟，变红卷曲即捞出"},
+  {id:"tomato", e:"🍅", n:"小番茄",   cat:"veg",    kcal:30,  p:1,  f:2, tag:"清爽", cook:"小番茄洗净对半切，撒一点点盐更甜"},
+  {id:"cucumber",e:"🥒",n:"黄瓜",     cat:"veg",    kcal:15,  p:1,  f:1, tag:"低热量", cook:"黄瓜拍碎切段，清脆解腻"},
+  {id:"banana", e:"🍌", n:"香蕉",     cat:"veg",    kcal:90,  p:1,  f:3, tag:"补钾", cook:"香蕉切片，铺在吐司或拌进燕麦里"},
+  {id:"apple",  e:"🍎", n:"苹果",     cat:"veg",    kcal:80,  p:0,  f:4, tag:"高纤维", cook:"苹果带皮切块，纤维保留得更完整"},
+  {id:"blueberry",e:"🫐",n:"蓝莓",    cat:"veg",    kcal:40,  p:1,  f:2, tag:"花青素", cook:"蓝莓冲洗后沥干，撒在酸奶或燕麦上"},
+  {id:"avocado",e:"🥑", n:"牛油果",   cat:"veg",    kcal:120, p:1,  f:5, tag:"优质脂肪", cook:"牛油果对半挖出，碾成泥抹吐司，挤几滴柠檬汁"},
+  {id:"lettuce",e:"🥬", n:"生菜",     cat:"veg",    kcal:10,  p:1,  f:1, tag:"低热量", cook:"生菜洗净沥干，垫在盘底或夹进吐司"},
+  {id:"soymilk",e:"🫘", n:"豆浆",     cat:"drink",  kcal:120, p:7,  f:2, tag:"植物蛋白", cook:"豆浆加热到微烫，喜欢甜口可加少量蜂蜜"},
+  {id:"milk",   e:"🥛", n:"牛奶",     cat:"drink",  kcal:150, p:8,  f:0, tag:"补钙", cook:"牛奶温热后喝，肠胃更舒服"},
+  {id:"coffee", e:"☕", n:"黑咖啡",   cat:"drink",  kcal:5,   p:0,  f:0, tag:"提神", cook:"黑咖啡现冲，建议配食物一起喝，别空腹猛灌"},
+  {id:"oj",     e:"🧃", n:"橙汁",     cat:"drink",  kcal:110, p:2,  f:1, tag:"维C", cook:"橙汁选 100% 果汁，倒半杯即可"},
+  {id:"tea",    e:"🍵", n:"绿茶",     cat:"drink",  kcal:0,   p:0,  f:0, tag:"零热量", cook:"绿茶 80℃ 水冲泡 2 分钟，清爽解腻"}
+];
+var byId = {}; FOODS.forEach(function(f){ byId[f.id]=f; });
+var catName = {}; CATS.forEach(function(c){ catName[c.id]=c.name; });
+
+var selected = [];           /* 已选 id 数组 */
+var lastResult = null;       /* 最近一次生成结果 */
+var MAX = 6, MIN = 4;
+
+function $(id){ return document.getElementById(id); }
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+
+/* ---------------- 渲染食材库 ---------------- */
+function renderLibrary(){
+  var html = "";
+  CATS.forEach(function(c){
+    html += '<div class="cat-title">' + c.icon + " " + c.name + ' <small>' + c.hint + "</small></div>";
+    html += '<div class="grid">';
+    FOODS.filter(function(f){ return f.cat===c.id; }).forEach(function(f){
+      html += '<button type="button" class="food" data-id="' + f.id + '" aria-pressed="false">'
+        + '<span class="check">✓</span>'
+        + '<span class="e">' + f.e + "</span>"
+        + '<div class="n">' + f.n + "</div>"
+        + '<div class="k">约 ' + f.kcal + " kcal · 蛋白 " + f.p + "g</div>"
+        + '<span class="tag">' + f.tag + "</span></button>";
+    });
+    html += "</div>";
+  });
+  $("foodGroups").innerHTML = html;
+  Array.prototype.forEach.call(document.querySelectorAll(".food"), function(btn){
+    btn.addEventListener("click", function(){ toggleFood(btn.getAttribute("data-id")); });
+  });
+}
+
+function toggleFood(id){
+  var i = selected.indexOf(id);
+  if (i >= 0) { selected.splice(i,1); }
+  else {
+    if (selected.length >= MAX) { toast("餐盘最多放 6 样，先取消一样再换吧 🍽️"); return; }
+    selected.push(id);
+  }
+  syncUI();
+}
+
+/* ---------------- 餐盘可视化 ---------------- */
+var SLOTS = [ /* 6 个摆放位置（百分比） */
+  {x:50,y:22},{x:76,y:40},{x:68,y:72},{x:32,y:72},{x:24,y:40},{x:50,y:50}
+];
+function totals(){
+  var kcal=0,p=0,f=0,cats={};
+  selected.forEach(function(id){ var fd=byId[id]; kcal+=fd.kcal; p+=fd.p; f+=fd.f; cats[fd.cat]=(cats[fd.cat]||0)+1; });
+  return {kcal:kcal,p:p,f:f,cats:cats};
+}
+function syncUI(){
+  Array.prototype.forEach.call(document.querySelectorAll(".food"), function(btn){
+    var on = selected.indexOf(btn.getAttribute("data-id")) >= 0;
+    btn.classList.toggle("sel", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  var t = totals();
+  $("countPill").textContent = "已选 " + selected.length + " / " + MAX + " 样";
+  /* 餐盘 */
+  var plate = $("plate");
+  Array.prototype.slice.call(plate.querySelectorAll(".plate-item")).forEach(function(el){ el.remove(); });
+  selected.forEach(function(id, idx){
+    var fd = byId[id], slot = SLOTS[idx];
+    var div = document.createElement("div");
+    div.className = "plate-item";
+    div.style.left = slot.x + "%"; div.style.top = slot.y + "%";
+    div.innerHTML = '<span class="e">' + fd.e + '</span><span class="n">' + fd.n + "</span>";
+    plate.appendChild(div);
+  });
+  var center = $("plateCenter");
+  if (selected.length === 0) {
+    center.innerHTML = "<b>0 kcal</b>点下方食材<br>放进餐盘";
+    center.style.display = "";
+  } else if (selected.length < 6) {
+    center.innerHTML = "<b>" + t.kcal + " kcal</b>已选 " + selected.length + " 样";
+    center.style.display = "";
+  } else {
+    center.style.display = "none";
+  }
+  /* 分类圆点 */
+  $("catDots").innerHTML = CATS.map(function(c){
+    var on = !!t.cats[c.id];
+    return '<span class="cat-dot' + (on ? " on" : "") + '">' + (on ? "✓ " : "") + c.icon + " " + c.name + "</span>";
+  }).join("");
+  /* 提示 */
+  var tip = $("plateTip");
+  if (selected.length < MIN) tip.textContent = "再选 " + (MIN - selected.length) + " 样就能生成搭配啦（共需 4–6 样）。";
+  else tip.textContent = "可以生成搭配了！也可以继续加到 6 样，或点底部换一套。";
+  $("btnGenerate").textContent = selected.length >= MIN
+    ? "生成搭配 · " + selected.length + " 样 →"
+    : "生成搭配 · 还差 " + (MIN - selected.length) + " 样";
+}
+
+/* ---------------- 评分与建议 ---------------- */
+function analyze(){
+  var t = totals();
+  var catCount = Object.keys(t.cats).length;
+  var score = 0;
+  score += catCount * 13;                                   /* 四类齐全 52 */
+  score += Math.min(t.p, 25) / 25 * 20;                     /* 蛋白 20 */
+  score += Math.min(t.f, 10) / 10 * 14;                     /* 纤维 14 */
+  if (t.kcal >= 350 && t.kcal <= 650) score += 14;          /* 热量区间 14 */
+  else if (t.kcal >= 280 && t.kcal <= 750) score += 8;
+  else if (t.kcal > 0) score += 3;
+  score = Math.round(Math.min(100, score));
+
+  var goods = [], gaps = [];
+  if (catCount === 4) goods.push("主食、蛋白、蔬果、饮品四类齐全，结构很完整");
+  if (t.p >= 18) goods.push("蛋白质约 " + t.p + "g，上午不容易饿");
+  else if (t.p >= 12) goods.push("蛋白质约 " + t.p + "g，基本够用");
+  if (t.f >= 8) goods.push("膳食纤维约 " + t.f + "g，肠胃会比较舒服");
+  if (t.kcal >= 350 && t.kcal <= 650) goods.push("热量约 " + t.kcal + " kcal，落在多数人早餐的舒适区");
+  var hasVeg = !!t.cats.veg, hasDrink = !!t.cats.drink;
+  if (hasVeg && selected.some(function(id){return byId[id].cat==="veg";})) goods.push("有蔬果，清爽不腻");
+  if (!goods.length) goods.push("已经迈出第一步，调整一下会更好");
+
+  if (!t.cats.staple) gaps.push("缺主食：加一样吐司、燕麦或红薯，能量更稳");
+  if (!t.cats.protein) gaps.push("缺蛋白：加个鸡蛋或一杯酸奶，更抗饿");
+  if (!hasVeg) gaps.push("缺蔬果：加小番茄、香蕉或蓝莓，补纤维和维生素");
+  if (!hasDrink) gaps.push("缺饮品：配杯豆浆、牛奶或茶，补水也顺口");
+  if (t.p > 0 && t.p < 12) gaps.push("蛋白质偏少（约 " + t.p + "g），可把饮品换成豆浆/牛奶，或加个蛋");
+  if (t.f < 5) gaps.push("纤维偏少（约 " + t.f + "g），全麦吐司、苹果、燕麦都是好帮手");
+  if (t.kcal < 300) gaps.push("热量偏低（约 " + t.kcal + " kcal），上午容易饿，可加一样主食或蛋白");
+  if (t.kcal > 700) gaps.push("热量偏高（约 " + t.kcal + " kcal），可把橙汁换成茶/黑咖啡，或少一样主食");
+  if (!gaps.length) gaps.push("没什么明显短板，这套可以直接照着吃 🎉");
+  return {score:score, t:t, goods:goods.slice(0,4), gaps:gaps.slice(0,4)};
+}
+
+function comboName(t){
+  var ids = selected;
+  function has(id){ return ids.indexOf(id) >= 0; }
+  if (has("coffee") && has("toast")) return "☕ 咖啡馆元气盘";
+  if (has("oat") && (has("blueberry") || has("banana"))) return "🥣 燕麦果香碗";
+  if (has("bun") && has("soymilk")) return "🥟 中式经典早餐";
+  if (has("avocado") && has("egg")) return "🥑 牛油果鸡蛋盘";
+  if (has("corn") || has("sweetpotato")) return "🌽 粗粮清晨盘";
+  if (has("shrimp") || has("chicken")) return "💪 高蛋白活力盘";
+  if (has("yogurt")) return "🍶 酸奶轻食盘";
+  if (t.kcal <= 380) return "🌿 清爽轻盈盘";
+  if (t.kcal >= 600) return "🔥 能量满格盘";
+  var names = ["🌞 阳光均衡盘","🍊 橙香活力盘","🌈 彩虹营养盘","🏡 家常暖心盘"];
+  return names[selected.length % names.length];
+}
+
+function buildSteps(){
+  var items = selected.map(function(id){ return byId[id]; });
+  var needHeat = items.filter(function(f){ return ["toast","oat","corn","sweetpotato","bun","riceball","egg","teaegg","chicken","shrimp","soymilk","milk","coffee","tea"].indexOf(f.id) >= 0; });
+  var fresh = items.filter(function(f){ return f.cat === "veg"; });
+  var drink = items.filter(function(f){ return f.cat === "drink"; });
+  var steps = [];
+  steps.push({t:"先开火 / 先加热", d: needHeat.length
+    ? needHeat.slice(0,2).map(function(f){ return f.cook; }).join("；") + "。"
+    : "把需要冷藏的食材先拿出来回温。"});
+  if (needHeat.length > 2)
+    steps.push({t:"接着处理其余热食", d: needHeat.slice(2).map(function(f){ return f.cook; }).join("；") + "。"});
+  steps.push({t:"备蔬果", d: fresh.length
+    ? fresh.map(function(f){ return f.cook; }).join("；") + "。"
+    : "今天没有蔬果，下次记得加一样，清爽又补纤维。"});
+  steps.push({t:"摆盘上桌", d:"把 " + items.map(function(f){ return f.e + f.n; }).join("、") + " 摆进餐盘，颜色错开更好看。"});
+  steps.push({t:"开吃小提醒", d: drink.length
+    ? "先喝两口" + drink[0].n + "润润嗓子，再慢慢吃，细嚼慢咽约 15 分钟。"
+    : "配一杯温水慢慢吃，细嚼慢咽约 15 分钟。"});
+  return steps.slice(0,5);
+}
+
+function generate(scroll){
+  if (selected.length < MIN) {
+    toast("先选满 4 样食材，再生成搭配哦 🍞");
+    $("library").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+  var a = analyze();
+  var name = comboName(a.t);
+  lastResult = {name:name, score:a.score, kcal:a.t.kcal, p:a.t.p, f:a.t.f,
+    items:selected.slice(), goods:a.goods, gaps:a.gaps};
+  $("comboName").textContent = name;
+  $("comboSub").textContent = selected.map(function(id){ return byId[id].e + " " + byId[id].n; }).join("　·　");
+  $("scoreVal").textContent = a.score;
+  $("statKcal").textContent = a.t.kcal;
+  $("statProtein").textContent = a.t.p + "g";
+  $("statFiber").textContent = a.t.f + "g";
+  var ring = $("ringFg");
+  ring.style.strokeDashoffset = String(314.2 * (1 - a.score / 100));
+  ring.style.stroke = a.score >= 85 ? "#3E9B4F" : (a.score >= 65 ? "#F26D21" : "#E8452C");
+  $("goodList").innerHTML = a.goods.map(function(s){ return "<li>" + s + "</li>"; }).join("");
+  $("gapList").innerHTML = a.gaps.map(function(s){ return "<li>" + s + "</li>"; }).join("");
+  var meters = [
+    {label:"类别齐全", val:Object.keys(a.t.cats).length, max:4, unit:"/4 类"},
+    {label:"蛋白质", val:a.t.p, max:25, unit:"g"},
+    {label:"膳食纤维", val:a.t.f, max:10, unit:"g"},
+    {label:"热量适宜", val:Math.min(a.t.kcal,650), max:650, unit:" kcal"}
+  ];
+  $("meters").innerHTML = meters.map(function(m){
+    var pct = Math.min(100, Math.round(m.val / m.max * 100));
+    return '<div class="meter-row"><label>' + m.label + '</label><div class="bar"><i style="width:' + pct + '%"></i></div><output>' + m.val + m.unit + "</output></div>";
+  }).join("");
+  $("result").classList.add("show");
+
+  /* 步骤 */
+  var steps = buildSteps();
+  $("stepList").innerHTML = steps.map(function(s,i){
+    return "<li><span class='no'>" + (i+1) + "</span><div><b>" + s.t + "</b>" + s.d + "</div></li>";
+  }).join("");
+  $("cookSec").classList.add("show");
+
+  /* 早餐卡 */
+  $("cardEmojis").textContent = selected.map(function(id){ return byId[id].e; }).join("");
+  $("cardName").textContent = name;
+  $("cardText").textContent =
+    selected.map(function(id){ var f=byId[id]; return f.n + "（约" + f.kcal + "kcal）"; }).join(" · ")
+    + "\n总热量约 " + a.t.kcal + " kcal · 蛋白质约 " + a.t.p + "g · 纤维约 " + a.t.f + "g"
+    + "\n营养均衡分 " + a.score + " / 100（估算）";
+  $("shareSec").classList.add("show");
+  if (scroll !== false) $("resultSec").scrollIntoView({behavior:"smooth"});
+  toast("搭配生成啦，均衡分 " + a.score + " 分 🎉");
+}
+
+/* ---------------- 随机 / 清空 ---------------- */
+function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+function randomCombo(){
+  function pool(cat){ return FOODS.filter(function(f){ return f.cat===cat; }); }
+  var vegs = pool("veg").slice();
+  var v1 = pick(vegs); vegs.splice(vegs.indexOf(v1),1);
+  selected = [pick(pool("staple")).id, pick(pool("protein")).id, v1.id, pick(vegs).id, pick(pool("drink")).id];
+  syncUI();
+  generate(true);
+}
+function clearAll(){
+  selected = []; lastResult = null;
+  syncUI();
+  $("result").classList.remove("show");
+  $("cookSec").classList.remove("show");
+  $("shareSec").classList.remove("show");
+  window.scrollTo({top:0, behavior:"smooth"});
+  toast("餐盘清空啦，重新搭配吧 🍽️");
+}
+
+/* ---------------- 复制 / 下载 ---------------- */
+function cardPlainText(){
+  if (!lastResult) return "";
+  var r = lastResult;
+  return "🍳 我的早餐卡 · " + r.name + "\n"
+    + r.items.map(function(id){ var f=byId[id]; return f.e + " " + f.n + "（约" + f.kcal + "kcal）"; }).join("\n")
+    + "\n—\n总热量约 " + r.kcal + " kcal · 蛋白质约 " + r.p + "g · 膳食纤维约 " + r.f + "g"
+    + "\n营养均衡分 " + r.score + " / 100（估算，仅供参考）"
+    + "\n优点：" + r.goods.join("；")
+    + "\n小建议：" + r.gaps.join("；");
+}
+function copyCard(){
+  if (!lastResult) { toast("先生成搭配，再复制早餐卡哦"); return; }
+  var text = cardPlainText();
+  function done(){ toast("早餐卡已复制，去粘贴分享吧 📋"); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch(e){ toast("复制失败，请长按卡片手动复制"); }
+    ta.remove();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+}
+function downloadCard(){
+  if (!lastResult) { toast("先生成搭配，再下载图片卡哦"); return; }
+  var r = lastResult;
+  var c = document.createElement("canvas"); c.width = 900; c.height = 1150;
+  var x = c.getContext("2d");
+  var g = x.createLinearGradient(0,0,0,1150);
+  g.addColorStop(0,"#FFF6E9"); g.addColorStop(1,"#FFE3C2");
+  x.fillStyle = g; x.fillRect(0,0,900,1150);
+  x.fillStyle = "#F26D21"; x.fillRect(0,0,900,150);
+  x.fillStyle = "#FFFFFF"; x.textAlign = "center";
+  x.font = "bold 52px 'PingFang SC','Microsoft YaHei',sans-serif";
+  x.fillText("🍳 我的早餐卡", 450, 95);
+  x.fillStyle = "#3D2A1A";
+  x.font = "84px sans-serif";
+  x.fillText(r.items.map(function(id){ return byId[id].e; }).join(" "), 450, 290);
+  x.font = "bold 56px 'PingFang SC','Microsoft YaHei',sans-serif";
+  x.fillText(r.name.replace(/^\S+\s/, ""), 450, 390);
+  x.font = "36px 'PingFang SC','Microsoft YaHei',sans-serif";
+  var y = 480;
+  r.items.forEach(function(id){
+    var f = byId[id];
+    x.fillText(f.e + " " + f.n + " · 约 " + f.kcal + " kcal", 450, y); y += 62;
+  });
+  y += 26;
+  x.fillStyle = "#B44E08";
+  x.font = "bold 42px 'PingFang SC','Microsoft YaHei',sans-serif";
+  x.fillText("总热量约 " + r.kcal + " kcal · 均衡分 " + r.score + "/100", 450, y); y += 64;
+  x.fillStyle = "#8A6F57"; x.font = "32px 'PingFang SC','Microsoft YaHei',sans-serif";
+  x.fillText("蛋白质约 " + r.p + "g · 膳食纤维约 " + r.f + "g（估算）", 450, y);
+  x.fillText("早餐搭配师 · 好好吃早餐", 450, 1080);
+  var a = document.createElement("a");
+  a.download = "我的早餐卡.png";
+  a.href = c.toDataURL("image/png");
+  document.body.appendChild(a); a.click(); a.remove();
+  toast("图片卡已下载 ⬇️");
+}
+
+/* ---------------- 5 分钟倒计时 ---------------- */
+var TOTAL = 300, remain = TOTAL, timerId = null, audioCtx = null;
+function fmt(s){ return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"); }
+function renderTimer(){
+  $("timerTime").textContent = fmt(remain);
+  $("timerBar").style.width = (remain / TOTAL * 100) + "%";
+}
+function beep(){
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    [0, 0.35, 0.7].forEach(function(off){
+      var o = audioCtx.createOscillator(), gn = audioCtx.createGain();
+      o.type = "sine"; o.frequency.value = 880;
+      gn.gain.setValueAtTime(0.0001, audioCtx.currentTime + off);
+      gn.gain.exponentialRampToValueAtTime(0.25, audioCtx.currentTime + off + 0.03);
+      gn.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + off + 0.3);
+      o.connect(gn); gn.connect(audioCtx.destination);
+      o.start(audioCtx.currentTime + off); o.stop(audioCtx.currentTime + off + 0.32);
+    });
+  } catch(e){}
+  if (navigator.vibrate) navigator.vibrate([200,100,200]);
+}
+function stopTimer(label){
+  clearInterval(timerId); timerId = null;
+  $("btnTimerToggle").textContent = label || "▶ 开始计时";
+}
+function toggleTimer(){
+  if (timerId) { stopTimer("▶ 继续计时"); $("timerMsg").textContent = "已暂停，准备好再继续。"; return; }
+  if (remain <= 0) remain = TOTAL;
+  $("btnTimerToggle").textContent = "⏸ 暂停";
+  $("timerMsg").textContent = "计时中…先处理需要加热的食材。";
+  timerId = setInterval(function(){
+    remain--;
+    if (remain <= 0) {
+      remain = 0; renderTimer(); stopTimer("▶ 再来 5 分钟");
+      $("timerMsg").textContent = "🎉 时间到！摆盘开吃吧。";
+      beep(); toast("⏱️ 5 分钟到，早餐开吃！");
+      return;
+    }
+    renderTimer();
+  }, 1000);
+}
+function resetTimer(){
+  stopTimer("▶ 开始计时"); remain = TOTAL; renderTimer();
+  $("timerMsg").textContent = "已重置。热主食、煮蛋这类需要等待的，先开火再备其他食材。";
+}
+
+/* ---------------- 初始化 ---------------- */
+renderLibrary();
+syncUI();
+renderTimer();
+$("btnGenerate").addEventListener("click", function(){ generate(true); });
+$("btnRandom").addEventListener("click", randomCombo);
+$("btnClear").addEventListener("click", clearAll);
+$("btnCopy").addEventListener("click", copyCard);
+$("btnDownload").addEventListener("click", downloadCard);
+$("btnTimerToggle").addEventListener("click", toggleTimer);
+$("btnTimerReset").addEventListener("click", resetTimer);
+</script>
+</body>
+</html>

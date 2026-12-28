@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>抖音小站01·今日好运签</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--cream:#fff8ec; --cream2:#fdf0d8; --paper:#fffdf7;
+--red:#a91e1e; --red2:#c72c22; --red-dark:#7d1414;
+--gold:#c39a3f; --gold2:#e3c476; --gold-soft:#f3e2b3;
+--ink:#33241a; --muted:#8a7460; --line:#e8d5ae;
+--serif:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+margin:0;font-family:var(--sans);color:var(--ink);
+background:
+radial-gradient(600px 400px at 15% 0%,rgba(195,154,63,.20),transparent 60%),
+radial-gradient(700px 500px at 90% 100%,rgba(169,30,30,.14),transparent 60%),
+#f3e3c2;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid rgba(195,154,63,.65);outline-offset:2px}
+
+.stage{max-width:500px;margin:0 auto;min-height:100dvh;position:relative;
+background:
+radial-gradient(circle at 50% -60px,rgba(227,196,118,.45),transparent 320px),
+linear-gradient(180deg,#fffaf0 0%,var(--cream) 55%,#fdf1da 100%);
+box-shadow:0 0 60px rgba(125,20,20,.18);
+padding:18px 20px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+overflow:hidden}
+.stage::before,.stage::after{content:"";position:absolute;top:10px;bottom:10px;width:1px;background:linear-gradient(180deg,transparent,var(--line),transparent)}
+.stage::before{left:10px}.stage::after{right:10px}
+.clouds{position:absolute;inset:0;pointer-events:none;opacity:.5}
+
+/* ---------- header ---------- */
+header{position:relative;text-align:center;padding-top:6px}
+.date-line{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:13px;letter-spacing:.14em}
+.date-line::before,.date-line::after{content:"";height:1px;width:44px;background:linear-gradient(90deg,transparent,var(--gold))}
+.date-line::after{background:linear-gradient(90deg,var(--gold),transparent)}
+h1{font-family:var(--serif);font-size:clamp(38px,11vw,52px);line-height:1.12;margin:10px 0 4px;font-weight:900;letter-spacing:.06em;color:var(--red-dark)}
+h1>.gold{color:var(--gold)}
+.subtitle{margin:0;color:#6d5540;font-size:15px;line-height:1.65}
+.subtitle b{color:var(--red)}
+.seal{position:absolute;right:2px;top:44px;width:46px;height:46px;background:var(--red);color:#fff8ec;
+font-family:var(--serif);font-weight:900;font-size:15px;line-height:1.15;display:grid;place-items:center;
+border-radius:6px;transform:rotate(6deg);box-shadow:0 4px 14px rgba(169,30,30,.35);letter-spacing:.1em}
+.sound-btn{position:absolute;left:0;top:40px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+background:rgba(255,253,247,.85);color:var(--red);display:grid;place-items:center;padding:0}
+.sound-btn svg{width:20px;height:20px}
+.sound-btn>svg>.off-line{display:none}
+.sound-btn.muted{color:var(--muted)}
+.sound-btn.muted>svg>.waves{display:none}
+.sound-btn.muted>svg>.off-line{display:block}
+
+/* ---------- steps ---------- */
+.steps{display:flex;justify-content:center;gap:8px;margin:20px 0 4px;position:relative}
+.step{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);padding:6px 12px;border-radius:999px;border:1px solid transparent;transition:.3s}
+.step i{font-style:normal;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;background:var(--paper)}
+.step.on{color:var(--red-dark);border-color:var(--gold-soft);background:rgba(255,253,247,.8);font-weight:700}
+.step.on i{background:var(--red);border-color:var(--red);color:#fff}
+.step.done i{background:var(--gold);border-color:var(--gold);color:#fff}
+
+/* ---------- screens ---------- */
+.screen{display:none;position:relative}
+.screen.active{display:block;animation:rise 0.45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.screen h2{font-family:var(--serif);font-size:24px;text-align:center;margin:18px 0 6px;color:var(--ink);letter-spacing:.04em}
+.screen>.hint{text-align:center;color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.6}
+
+/* ---------- mood ---------- */
+.moods{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mood{border:1.5px solid var(--line);background:linear-gradient(180deg,var(--paper),#fff6e2);border-radius:18px;
+padding:18px 12px 15px;text-align:center;color:var(--ink);transition:.25s;position:relative}
+.mood:active{transform:scale(.97)}
+.mood>.glyph{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;
+font-family:var(--serif);font-size:26px;font-weight:900;color:var(--red);
+border:1.5px solid var(--gold2);background:radial-gradient(circle at 35% 30%,#fffdf7,var(--gold-soft))}
+.mood>.name{display:block;font-size:18px;font-weight:800;letter-spacing:.1em}
+.mood>.desc{display:block;margin-top:4px;font-size:13px;color:var(--muted);line-height:1.5}
+.mood.sel{border-color:var(--red);background:linear-gradient(180deg,#fff3e0,#ffe9cf);box-shadow:0 10px 24px rgba(169,30,30,.16)}
+.mood.sel>.glyph{background:var(--red);color:#fff8ec;border-color:var(--red)}
+.mood.sel::after{content:"✓";position:absolute;top:10px;right:12px;width:22px;height:22px;border-radius:50%;
+background:var(--red);color:#fff;font-size:13px;display:grid;place-items:center}
+
+.gain{display:flex;gap:8px;margin:16px 0 0}
+.gain div{flex:1;text-align:center;background:rgba(255,253,247,.75);border:1px dashed var(--line);border-radius:14px;padding:10px 4px}
+.gain b{display:block;font-family:var(--serif);color:var(--red-dark);font-size:15px}
+.gain span{font-size:12px;color:var(--muted)}
+
+.primary{width:100%;margin-top:18px;border:none;border-radius:999px;padding:16px 20px;font-size:18px;font-weight:800;letter-spacing:.12em;
+color:#fff8ec;background:linear-gradient(180deg,var(--red2),var(--red-dark));
+box-shadow:0 12px 26px rgba(169,30,30,.35),inset 0 1px 0 rgba(255,255,255,.35);transition:.25s}
+.primary:active{transform:scale(.98)}
+.primary:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.ghost{width:100%;margin-top:10px;border:1.5px solid var(--gold2);border-radius:999px;padding:13px 20px;font-size:16px;font-weight:700;
+color:var(--red-dark);background:rgba(255,253,247,.85);transition:.25s}
+.ghost:active{transform:scale(.98)}
+.tiny{text-align:center;color:var(--muted);font-size:12.5px;margin:12px 0 0;line-height:1.6}
+
+/* ---------- draw ---------- */
+.tube-wrap{text-align:center;padding-top:6px}
+.tube-btn{background:none;border:none;padding:6px;border-radius:28px;min-height:44px}
+.tube{width:min(270px,72vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 18px 22px rgba(125,20,20,.22))}
+.stick{transition:transform 0.5s ease}
+.shaking>.tube-btn>.tube{animation:shake 0.12s linear 10}
+.shaking>.tube-btn>.tube>#sticks>.stick{animation:bob 0.24s ease-in-out infinite alternate}
+.shaking>.tube-btn>.tube>#sticks>.stick:nth-child(2){animation-delay:.05s}.shaking>.tube-btn>.tube>#sticks>.stick:nth-child(3){animation-delay:.1s}
+.shaking>.tube-btn>.tube>#sticks>.stick:nth-child(4){animation-delay:.02s}.shaking>.tube-btn>.tube>#sticks>.stick:nth-child(5){animation-delay:.08s}
+@keyframes shake{0%{transform:rotate(-3.5deg) translateX(-3px)}50%{transform:rotate(3.5deg) translateY(-4px)}100%{transform:rotate(-3.5deg) translateX(3px)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+.risen>.tube-btn>.tube>#sticks>.stick.chosen{transform:translateY(-46px)}
+.draw-status{min-height:26px;font-family:var(--serif);font-size:18px;color:var(--red-dark);letter-spacing:.08em;margin:8px 0 0}
+
+/* ---------- flip card ---------- */
+.flip{perspective:1200px;margin:16px auto 0;max-width:400px}
+.flip-inner{position:relative;width:100%;height:566px;transform-style:preserve-3d;transition:transform 0.9s cubic-bezier(.2,.7,.3,1)}
+.flip.flipped>.flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;overflow:hidden}
+.face-back{cursor:pointer;color:#ffeec9;text-align:center;
+background:
+radial-gradient(circle at 50% 30%,rgba(227,196,118,.35),transparent 55%),
+repeating-linear-gradient(45deg,rgba(227,196,118,.07) 0 10px,transparent 10px 20px),
+linear-gradient(165deg,#c72c22,#8c1717 60%,#6f1010);
+border:2px solid var(--gold2);box-shadow:0 20px 40px rgba(125,20,20,.35)}
+.face-back>.inner-frame{position:absolute;inset:14px;border:1.5px solid rgba(227,196,118,.75);border-radius:16px;
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.face-back>.inner-frame>.big{font-family:var(--serif);font-size:44px;font-weight:900;letter-spacing:.22em;text-indent:.22em;line-height:1.3}
+.face-back>.inner-frame>.ring{width:104px;height:104px;border:2px solid var(--gold2);border-radius:50%;display:grid;place-items:center;
+font-family:var(--serif);font-size:52px;font-weight:900;color:var(--gold2);background:rgba(0,0,0,.14)}
+.face-back p{margin:0;font-size:15px;letter-spacing:.2em;color:#f6dcab}
+.face-back>.inner-frame>.tap{animation:pulse 1.6s ease-in-out infinite;font-size:16px;font-weight:700;color:#fff8ec;
+border:1px solid rgba(255,248,236,.6);padding:9px 22px;border-radius:999px}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.06);opacity:1}}
+
+.face-front{display:flex;flex-direction:column;transform:rotateY(180deg);background:linear-gradient(180deg,var(--paper),#fff3dc);
+border:2px solid var(--gold2);box-shadow:0 20px 40px rgba(125,20,20,.25);padding:20px 20px 16px}
+.face-front::before{content:"";position:absolute;inset:9px;border:1px solid var(--line);border-radius:15px;pointer-events:none}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.card-top>.meta{font-size:12.5px;color:var(--muted);line-height:1.7;letter-spacing:.06em}
+.card-top>.meta>b{color:var(--red-dark)}
+.level-seal{background:var(--red);color:#fff8ec;font-family:var(--serif);font-weight:900;font-size:19px;
+padding:8px 10px;border-radius:8px;transform:rotate(4deg);letter-spacing:.14em;box-shadow:0 6px 16px rgba(169,30,30,.35);white-space:nowrap}
+.sign-title{font-family:var(--serif);font-size:40px;font-weight:900;text-align:center;color:var(--red-dark);
+letter-spacing:.3em;text-indent:.3em;margin:14px 0 2px;line-height:1.2}
+.score{text-align:center;color:var(--gold);font-size:15px;letter-spacing:.18em}
+.score b{font-size:17px}
+.poem{font-family:var(--serif);text-align:center;font-size:19px;line-height:1.85;color:#5a3d28;margin:12px 0 4px;letter-spacing:.1em}
+.reading{text-align:center;font-size:14.5px;line-height:1.75;color:#6d5540;margin:6px 6px 0}
+.divider{display:flex;align-items:center;gap:10px;margin:14px 4px 12px;color:var(--gold);font-size:12px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.yi-ji{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.yi-ji div{border-radius:14px;padding:10px 12px;text-align:center}
+.yi-ji>.yi{background:#fdf3da;border:1px solid var(--gold-soft)}
+.yi-ji>.ji{background:#fbe9e4;border:1px solid #f0cfc4}
+.yi-ji small{display:block;font-size:12px;letter-spacing:.3em;text-indent:.3em;margin-bottom:3px}
+.yi-ji>.yi>small{color:var(--gold)}.yi-ji>.ji>small{color:var(--red)}
+.yi-ji b{font-size:16.5px}
+.lucky{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:10px;margin-top:10px;position:relative}
+.lucky div{background:rgba(255,255,255,.65);border:1px dashed var(--line);border-radius:14px;padding:9px 6px;text-align:center}
+.lucky small{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.14em;margin-bottom:4px}
+.lucky b{font-size:15.5px;display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.35}
+.swatch{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);flex:none}
+.card-foot{text-align:center;margin-top:auto;padding-top:14px;font-size:12px;color:var(--muted);letter-spacing:.22em}
+
+.card-foot::before{content:"✿  ✿  ✿";display:block;color:var(--gold2);font-size:13px;letter-spacing:.5em;text-indent:.5em;margin-bottom:8px}
+.action-row{display:none;margin-top:16px}
+.action-row.show{display:block;animation:rise 0.45s ease both}
+.btn-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-pair>.primary,.btn-pair>.ghost{margin-top:0}
+.done-btn{width:100%;margin-top:10px;border:none;border-radius:999px;padding:13px;font-size:15.5px;font-weight:700;
+background:#f3e2b3;color:#7a5a17;transition:.25s}
+.done-btn.done{background:#dcebd2;color:#3d6b2f}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+transform:translate(-50%,80px);background:#33241a;color:#fff8ec;padding:12px 22px;border-radius:999px;
+font-size:15px;font-weight:700;box-shadow:0 14px 30px rgba(0,0,0,.3);opacity:0;transition:.35s;z-index:50;pointer-events:none;max-width:88vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+.share-guide{margin-top:26px;position:relative;border:1.5px dashed var(--gold2);border-radius:18px;
+padding:16px 18px;background:rgba(255,253,247,.7);text-align:center}
+.share-guide b{font-family:var(--serif);color:var(--red-dark);font-size:16.5px;letter-spacing:.08em}
+.share-guide p{margin:7px 0 0;font-size:13.5px;line-height:1.75;color:#6d5540}
+footer{position:relative;text-align:center;color:var(--muted);font-size:12px;margin-top:18px;letter-spacing:.1em;line-height:1.7}
+
+.particle{position:fixed;top:-14px;border-radius:60% 0 60% 0;pointer-events:none;z-index:40;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(560deg);opacity:.15}}
+
+@media (min-width:760px){
+.stage{margin:26px auto;border-radius:30px;min-height:calc(100dvh - 52px)}
+}
+@media (max-width:380px){
+.flip-inner{height:596px}
+.sign-title{font-size:34px}
+.poem{font-size:17.5px}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+<svg class="clouds" aria-hidden="true" width="100%" height="100%" preserveAspectRatio="none">
+<defs>
+<pattern id="cloud" width="120" height="70" patternUnits="userSpaceOnUse">
+<path d="M10 48a14 14 0 1 1 14-14 12 12 0 1 1 16 10h34a10 10 0 1 1-4 19H22a12 12 0 0 1-12-15z" fill="none" stroke="#e3c476" stroke-width="1.2" opacity=".35"/>
+</pattern>
+</defs>
+<rect width="100%" height="100%" fill="url(#cloud)"/>
+</svg>
+
+<header>
+<button class="sound-btn" id="soundBtn" type="button" aria-label="开关音效" aria-pressed="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/>
+<path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
+<path class="off-line" d="M4 4l16 16"/>
+</svg>
+</button>
+<div class="date-line" id="dateLine">今日</div>
+<h1>今日<span class="gold">好运</span>签</h1>
+<p class="subtitle">摇一支签，讨个好彩头。<br><b>30 秒</b>抽出你的专属好运卡，宜忌、幸运色、小行动一次集齐。</p>
+<div class="seal" aria-hidden="true">好<br>运</div>
+</header>
+
+<nav class="steps" aria-label="抽签进度">
+<span class="step on" id="step1"><i>1</i>选心情</span>
+<span class="step" id="step2"><i>2</i>摇签筒</span>
+<span class="step" id="step3"><i>3</i>翻好运卡</span>
+</nav>
+
+<!-- 第一步：心情 -->
+<section class="screen active" id="screen1" aria-label="选择今日心情">
+<h2>先说说，今天的你怎么样？</h2>
+<p class="hint">选一个最贴近此刻的心情，签会顺着你的状态说话。</p>
+<div class="moods" id="moods"></div>
+<div class="gain" aria-label="抽签收获">
+<div><b>一支签</b><span>签级 + 签语</span></div>
+<div><b>宜与忌</b><span>今天怎么做</span></div>
+<div><b>好运卡</b><span>可保存分享</span></div>
+</div>
+<button class="primary" id="toDrawBtn" type="button" disabled>先选一个心情</button>
+<p class="tiny">签池共 28 支 · 随机抽取，连抽不重复<br>纯属讨彩头，开心最重要</p>
+</section>
+
+<!-- 第二步：摇签 -->
+<section class="screen" id="screen2" aria-label="摇签筒抽签">
+<h2 id="drawTitle">闭眼默念，心诚则灵</h2>
+<p class="hint">点一点签筒，或者按下面的按钮摇一摇。</p>
+<div class="tube-wrap" id="tubeWrap">
+<button class="tube-btn" id="tubeBtn" type="button" aria-label="摇签筒抽签">
+<svg class="tube" viewBox="0 0 300 340" role="img" aria-label="红金签筒">
+<defs>
+<linearGradient id="tubeBody" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#8c1717"/><stop offset=".28" stop-color="#c72c22"/>
+<stop offset=".55" stop-color="#e0483a"/><stop offset="1" stop-color="#7d1414"/>
+</linearGradient>
+<linearGradient id="stickG" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#e8cf9a"/><stop offset=".5" stop-color="#f7e7bd"/><stop offset="1" stop-color="#dcbd7c"/>
+</linearGradient>
+</defs>
+<g id="sticks">
+<g class="stick"><rect x="96" y="38" width="17" height="150" rx="6" fill="url(#stickG)" transform="rotate(-9 104 188)"/><text x="104" y="66" font-size="15" fill="#a91e1e" text-anchor="middle" font-family="serif" font-weight="bold" transform="rotate(-9 104 188)">福</text></g>
+<g class="stick"><rect x="122" y="22" width="17" height="166" rx="6" fill="url(#stickG)" transform="rotate(-4 130 188)"/><text x="130" y="52" font-size="15" fill="#a91e1e" text-anchor="middle" font-family="serif" font-weight="bold" transform="rotate(-4 130 188)">禄</text></g>
+<g class="stick chosen"><rect x="143" y="14" width="18" height="176" rx="6" fill="url(#stickG)"/><rect x="143" y="14" width="18" height="26" rx="6" fill="#c72c22"/><text x="152" y="62" font-size="15" fill="#a91e1e" text-anchor="middle" font-family="serif" font-weight="bold">运</text></g>
+<g class="stick"><rect x="165" y="24" width="17" height="164" rx="6" fill="url(#stickG)" transform="rotate(4 173 188)"/><text x="173" y="54" font-size="15" fill="#a91e1e" text-anchor="middle" font-family="serif" font-weight="bold" transform="rotate(4 173 188)">寿</text></g>
+<g class="stick"><rect x="190" y="40" width="17" height="148" rx="6" fill="url(#stickG)" transform="rotate(9 198 188)"/><text x="198" y="68" font-size="15" fill="#a91e1e" text-anchor="middle" font-family="serif" font-weight="bold" transform="rotate(9 198 188)">喜</text></g>
+</g>
+<path d="M62 168 L238 168 L224 322 Q222 334 210 334 L90 334 Q78 334 76 322 Z" fill="url(#tubeBody)"/>
+<ellipse cx="150" cy="168" rx="88" ry="15" fill="#5d0d0d"/>
+<ellipse cx="150" cy="165" rx="88" ry="15" fill="none" stroke="#e3c476" stroke-width="4"/>
+<path d="M70 206 L230 206 L228 232 L72 232 Z" fill="#c39a3f" opacity=".9"/>
+<circle cx="150" cy="272" r="34" fill="none" stroke="#e3c476" stroke-width="2.5"/>
+<circle cx="150" cy="272" r="28" fill="rgba(0,0,0,.12)"/>
+<text x="150" y="286" font-size="34" fill="#f3e2b3" text-anchor="middle" font-family="serif" font-weight="bold">签</text>
+<path d="M84 318 Q150 330 216 318" fill="none" stroke="#e3c476" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</button>
+<p class="draw-status" id="drawStatus" aria-live="polite">签筒已备好，就等你一摇</p>
+</div>
+<button class="primary" id="shakeBtn" type="button">摇一摇 · 抽今日签</button>
+<button class="ghost" id="backMoodBtn" type="button">← 换个心情</button>
+</section>
+
+<!-- 第三步：翻卡 -->
+<section class="screen" id="screen3" aria-label="翻开好运卡">
+<h2 id="flipTitle">你的签，出来了</h2>
+<p class="hint" id="flipHint">点一下卡面，翻开看看今天的运气。</p>
+<div class="flip" id="flipCard">
+<div class="flip-inner">
+<div class="face face-back" id="cardBack" role="button" tabindex="0" aria-label="翻开好运卡">
+<div class="inner-frame">
+<p>今日好运签</p>
+<div class="ring">运</div>
+<div class="big">好运将至</div>
+<span class="tap">点我翻开</span>
+</div>
+</div>
+<article class="face face-front" id="cardFront" aria-live="polite"></article>
+</div>
+</div>
+
+<div class="action-row" id="actionRow">
+<button class="done-btn" id="doneBtn" type="button">今日小行动 · 做完点我打卡</button>
+<div class="btn-pair" style="margin-top:10px">
+<button class="primary" id="copyBtn" type="button">复制好运文案</button>
+<button class="ghost" id="saveBtn" type="button">保存好运卡图片</button>
+</div>
+<div class="btn-pair" style="margin-top:10px">
+<button class="ghost" id="againBtn" type="button">再抽一支</button>
+<button class="ghost" id="remoodBtn" type="button">换个心情</button>
+</div>
+<p class="tiny" id="drawCount"></p>
+</div>
+</section>
+
+<aside class="share-guide">
+<b>抽到好签，别一个人乐</b>
+<p>点个收藏，明早起床再来摇一支；<br>把好运卡保存下来，发给朋友一起讨彩头，<br>在评论区晒出你的签级，看看谁是今日锦鲤。</p>
+</aside>
+<footer>抖音小站 · 今日好运签<br>好运是彩头，努力是底气</footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- 数据：心情 ---------- */
+var MOODS = [
+{id:"happy", glyph:"乐", name:"开心", desc:"状态在线，想乘胜追击", lead:"好心情最招好运，", wish:"把这份开心再放大一点"},
+{id:"tired", glyph:"倦", name:"疲惫", desc:"有点累，想被治愈一下", lead:"辛苦了，先歇口气，", wish:"今天对自己温柔一点"},
+{id:"lost", glyph:"惑", name:"迷茫", desc:"心里没底，想找个方向", lead:"看不清路的时候，", wish:"先迈出最小的那一步"},
+{id:"hope", glyph:"盼", name:"期待", desc:"有件大事在等结果", lead:"你在等的好消息，", wish:"值得你再耐心一点"}
+];
+
+/* ---------- 数据：28 支签 ---------- */
+/* [签级, 签名, 签语上, 签语下, 解签, 宜, 忌, 幸运色, 色值, 幸运数字, 小行动] */
+var SIGNS = [
+["上上签","锦鲤附体","春风得意马蹄疾","一日看尽长安花","想做的事大胆开口，今天的你自带主角光环，好消息容易主动找上门。","主动争取","犹豫观望","朱砂红","#c72c22",8,"给一个想联系的人发句问候"],
+["上上签","万事顺遂","柳暗花明又一村","山重水复疑无路","卡住的事情会出现转机，别急着放弃，换个角度就有新出路。","换个思路","钻牛角尖","鎏金黄","#c39a3f",6,"把最难的事拆成三小步"],
+["上上签","贵人相助","莫愁前路无知己","天下谁人不识君","今天适合开口求助，你以为的麻烦事，在别人那儿只是举手之劳。","开口求助","硬扛到底","松石绿","#3f7d6b",3,"向一位朋友说声谢谢"],
+["上上签","财源广进","金玉满堂非虚话","勤劳双手聚宝盆","正财偏财都有动静，适合谈钱、谈合作，但落袋为安最重要。","谈合作","冲动消费","琥珀金","#d98e2b",9,"整理一次钱包或账单"],
+["上上签","心想事成","念念不忘有回响","事事有着落处处","你惦记很久的那件事，今天会有明确的回音，稳稳接住就好。","确认计划","临时变卦","海棠粉","#e58aa5",7,"把愿望写下来贴在看得见的地方"],
+["上上签","鸿运当头","扶摇直上九万里","好风凭借力送君","顺风局来了，适合发布、表白、投递——把准备好的东西亮出来。","亮出成果","藏着掖着","中国红","#b42318",1,"把一件作品分享出去"],
+["上签","渐入佳境","小荷才露尖尖角","早有蜻蜓立上头","事情正在往好的方向走，节奏不用快，稳住就是赢。","按计划推进","急于求成","嫩芽绿","#7fae5a",5,"完成清单上的第一件事"],
+["上签","柳暗花明","山穷水尽疑无路","转角自有桃花开","别被眼前的堵点吓住，绕一步路，风景反而更好。","绕路而行","原地较劲","桃花粉","#f2a7bb",2,"换一条路回家或散步"],
+["上签","得偿所愿","守得云开见月明","静待花开终有时","等待有了结果，今天适合收尾、确认、签收好消息。","收尾确认","节外生枝","月白蓝","#8fb4d9",4,"回复一条拖了很久的消息"],
+["上签","如鱼得水","海阔凭鱼跃天高","任鸟飞翔自在游","到了你擅长的场子，自信一点，发挥就是最好的运气。","展示专长","自我怀疑","湖水青","#4a90a4",6,"做一件你最拿手的小事"],
+["上签","喜气盈门","门前喜鹊喳喳叫","好事成双入户来","家里或身边会有小惊喜，适合聚餐、探望、说吉利话。","与人相聚","独自emo","柿子橙","#e07b39",8,"给家人打个电话"],
+["上签","步步高升","欲穷千里目更上","一层楼台一层天","适合学习、考试、晋升相关的大事，一步一个脚印最稳。","学习充电","三心二意","藏青蓝","#3b4a7a",7,"专注学习25分钟"],
+["上签","桃花朵朵","人面桃花相映红","春风十里不如你","人缘桃花双在线，适合见面、约会、认识新朋友。","主动见面","宅家躲人","樱花粉","#f4b8c9",3,"夸一夸身边的人"],
+["上签","否极泰来","沉舟侧畔千帆过","病树前头万木春","低谷正在翻篇，今天适合重新开始，旧账就让它过去。","重新开始","翻旧账","新芽黄","#d9c24a",9,"删掉一个让你内耗的收藏"],
+["中上签","稳中有进","不积跬步无以至","千里之行始足下","没有惊天动地，但每一步都算数，今天适合打基础。","打好基础","好高骛远","大地棕","#9a6b45",5,"整理桌面，清空一小块区域"],
+["中上签","小有收获","一分耕耘一分获","瓜熟蒂落自然成","会有小进账或小肯定，别嫌小，攒着攒着就大了。","记账储蓄","乱花小钱","麦穗黄","#d9a441",6,"存下一笔小钱，哪怕十块"],
+["中上签","逢凶化吉","船到桥头自然直","车到山前必有路","担心的事情大概率虚惊一场，放宽心，正常发挥。","放宽心","过度焦虑","平安绿","#5d8a5a",4,"深呼吸三次再做决定"],
+["中上签","和气生财","和气致祥家兴旺","笑口常开福自来","今天宜笑脸迎人，冲突能避则避，和气就是财运。","好好说话","争一时气","暖杏色","#e8b07d",2,"对服务人员说声辛苦了"],
+["中上签","灵感迸发","文章本天成妙手","偶得之时最动人","脑子转得特别快，适合创作、策划、想新点子。","记录灵感","刷手机耗时间","灵感紫","#8a6bb8",7,"把冒出的想法立刻记下来"],
+["中上签","贵人指点","听君一席话胜读","十年书卷在其中","留意长辈或前辈的一句话，可能正好解开你的结。","虚心请教","固执己见","檀木褐","#7a4a35",1,"认真听完一个人的建议"],
+["中上签","静水流深","静以修身俭养德","宁静致远心自安","适合独处、阅读、复盘，安静里藏着下一步的答案。","独处复盘","凑热闹","雾霾蓝","#7d94a8",8,"留15分钟不看手机"],
+["中上签","好事将近","好事多磨终有报","静候佳音莫心焦","事情在推进，只是还没到揭晓时刻，耐心等一等。","耐心等待","催促施压","晨光橙","#eda35c",3,"把等待的时间用来准备"],
+["中签","平平是福","粗茶淡饭皆滋味","平安健康最难得","今天不求大起大落，吃好睡好，就是最好的运气。","好好吃饭","熬夜透支","米白","#e6d7b8",5,"认真吃一顿热乎饭"],
+["中签","蓄势待发","蛰龙已惊眠一冬","一啸动千山万壑","现在是蓄力期，练内功、补短板，爆发在后面。","默默练习","急于表现","墨竹青","#46685c",9,"练习一个技能20分钟"],
+["中签","顺其自然","行到水穷处坐看","云起时自有安排","强求不如顺势，今天适合放下执念，看看事情自己怎么走。","顺势而为","强求结果","云水灰","#9aa5a1",4,"取消一个不必要的安排"],
+["中签","勤能补拙","天道酬勤终不负","有心人自有回响","运气一般，勤奋来凑，今天多做一点，明天多谢自己。","多做一点","躺平摆烂","勤学蓝","#4a6fa5",6,"提前完成明天的一件小事"],
+["中签","守得云开","不畏浮云遮望眼","只缘身在最高层","站得高一点看问题，眼前的烦恼其实没那么大。","换个视角","钻牛角尖","天青色","#7fb3b0",2,"去高处或窗边站一会儿"],
+["中签","知足常乐","知足者常乐无忧","心宽处处是桃源","数一数已经拥有的，你会发现今天其实还不错。","感恩知足","攀比他人","暖阳黄","#eac25e",7,"写下三件值得感谢的小事"]
+];
+var LEVEL_SCORE = {"上上签":[95,99],"上签":[88,94],"中上签":[82,87],"中签":[76,81]};
+
+/* ---------- 状态 ---------- */
+var mood = null, current = null, score = 0, drawTotal = 0, bag = [], drawing = false, flipped = false, soundOn = true;
+  /* 时间种子随机：每次打开抽到的签都不一样 */
+  var seed = ((Date.now() % 4294967296) ^ Math.floor(Math.random()*4294967296)) >>> 0;
+  function rand(){ seed = (seed*1664525 + 1013904223) >>> 0; return seed/4294967296; }
+var $ = function(id){ return document.getElementById(id);};
+
+/* ---------- 日期 ---------- */
+var now = new Date();
+var week = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
+var dateStr = (now.getMonth()+1) + "月" + now.getDate() + "日 · " + week[now.getDay()];
+$("dateLine").textContent = dateStr;
+
+/* ---------- 音效（WebAudio 合成，无外部文件） ---------- */
+var audioCtx = null;
+function chime(freqs){
+if(!soundOn) return;
+try{
+if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+if(audioCtx.state === "suspended") audioCtx.resume();
+freqs.forEach(function(f,i){
+var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+o.type = "sine"; o.frequency.value = f;
+var t = audioCtx.currentTime + i*0.11;
+g.gain.setValueAtTime(0.0001, t);
+g.gain.exponentialRampToValueAtTime(0.16, t+0.02);
+g.gain.exponentialRampToValueAtTime(0.0001, t+0.55);
+o.connect(g); g.connect(audioCtx.destination);
+o.start(t); o.stop(t+0.6);
+});
+}catch(e){}
+}
+$("soundBtn").addEventListener("click", function(){
+soundOn =!soundOn;
+this.classList.toggle("muted",!soundOn);
+this.setAttribute("aria-pressed", soundOn? "true": "false");
+if(soundOn) chime([880]);
+toast(soundOn? "音效已打开": "音效已关闭");
+});
+
+/* ---------- 提示 ---------- */
+var toastTimer = null;
+function toast(msg){
+var t = $("toast"); t.textContent = msg; t.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ t.classList.remove("show");}, 2400);
+}
+
+/* ---------- 步骤与屏幕 ---------- */
+function goStep(n){
+[1,2,3].forEach(function(i){
+$("screen"+i).classList.toggle("active", i===n);
+var s = $("step"+i);
+s.classList.toggle("on", i===n);
+s.classList.toggle("done", i<n);
+s.querySelector("i").textContent = i<n? "✓": i;
+});
+window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---------- 心情选择 ---------- */
+var moodsBox = $("moods");
+MOODS.forEach(function(m){
+var b = document.createElement("button");
+b.type = "button"; b.className = "mood"; b.setAttribute("aria-pressed","false");
+b.innerHTML = '<span class="glyph">'+m.glyph+'</span><span class="name">'+m.name+'</span><span class="desc">'+m.desc+'</span>';
+b.addEventListener("click", function(){
+mood = m;
+Array.prototype.forEach.call(moodsBox.children, function(c){
+c.classList.remove("sel"); c.setAttribute("aria-pressed","false");
+});
+b.classList.add("sel"); b.setAttribute("aria-pressed","true");
+var btn = $("toDrawBtn");
+btn.disabled = false;
+btn.textContent = "带着「"+m.name+"」去摇签 →";
+chime([660, 880]);
+});
+moodsBox.appendChild(b);
+});
+$("toDrawBtn").addEventListener("click", function(){
+if(!mood) return;
+$("drawTitle").textContent = mood.lead + "默念心愿";
+resetTube();
+goStep(2);
+});
+$("backMoodBtn").addEventListener("click", function(){ goStep(1);});
+$("remoodBtn").addEventListener("click", function(){ goStep(1);});
+
+/* ---------- 抽签：洗牌袋保证不重复 ---------- */
+function nextSign(){
+if(bag.length === 0){
+bag = SIGNS.map(function(_,i){ return i;});
+for(var i=bag.length-1;i>0;i--){
+var j = Math.floor(rand()*(i+1));
+var tmp=bag[i]; bag[i]=bag[j]; bag[j]=tmp;
+}
+}
+return SIGNS[bag.pop()];
+}
+function resetTube(){
+drawing = false;
+$("tubeWrap").classList.remove("shaking","risen");
+$("drawStatus").textContent = "签筒已备好，就等你一摇";
+$("shakeBtn").disabled = false;
+$("shakeBtn").textContent = "摇一摇 · 抽今日签";
+}
+function draw(){
+if(drawing ||!mood) return;
+drawing = true;
+var wrap = $("tubeWrap");
+$("shakeBtn").disabled = true;
+$("shakeBtn").textContent = "摇签中…";
+$("drawStatus").textContent = "哗啦哗啦——好运正在排队";
+wrap.classList.add("shaking");
+chime([523, 659, 784]);
+if(navigator.vibrate) navigator.vibrate(60);
+setTimeout(function(){
+wrap.classList.remove("shaking");
+wrap.classList.add("risen");
+$("drawStatus").textContent = "一支签跳出来了！";
+chime([784, 1047]);
+if(navigator.vibrate) navigator.vibrate([40,40,80]);
+}, 1300);
+setTimeout(function(){
+current = nextSign();
+drawTotal++;
+var range = LEVEL_SCORE[current[0]];
+score = range[0] + Math.floor(rand()*(range[1]-range[0]+1));
+renderCard();
+flipped = false;
+$("flipCard").classList.remove("flipped");
+$("actionRow").classList.remove("show");
+$("flipTitle").textContent = "你的签，出来了";
+$("flipHint").textContent = "点一下卡面，翻开看看今天的运气。";
+var done = $("doneBtn");
+done.classList.remove("done");
+done.textContent = "今日小行动 · 做完点我打卡";
+goStep(3);
+resetTube();
+}, 2050);
+}
+$("shakeBtn").addEventListener("click", draw);
+$("tubeBtn").addEventListener("click", draw);
+
+/* ---------- 渲染好运卡 ---------- */
+function stars(){
+var n = score>=95?5:score>=88?5:score>=82?4:4;
+var s = "";
+for(var i=0;i<5;i++) s += i<n? "★": "☆";
+return s;
+}
+function renderCard(){
+var c = current;
+$("cardFront").innerHTML =
+'<div class="card-top"><div class="meta">'+dateStr+'<br>今日心情 · <b>'+mood.name+'</b></div>'+
+'<div class="level-seal">'+c[0]+'</div></div>'+
+'<div class="sign-title">'+c[1]+'</div>'+
+'<div class="score">'+stars()+' <b>好运值 '+score+'</b></div>'+
+'<p class="poem">'+c[2]+'<br>'+c[3]+'</p>'+
+'<p class="reading">'+mood.lead+c[4]+mood.wish+'。</p>'+
+'<div class="divider">◆ 今日宜忌 ◆</div>'+
+'<div class="yi-ji"><div class="yi"><small>宜</small><b>'+c[5]+'</b></div>'+
+'<div class="ji"><small>忌</small><b>'+c[6]+'</b></div></div>'+
+'<div class="lucky">'+
+'<div><small>幸运色</small><b><span class="swatch" style="background:'+c[8]+'"></span>'+c[7]+'</b></div>'+
+'<div><small>幸运数字</small><b>'+c[9]+'</b></div>'+
+'<div><small>今日小行动</small><b>'+c[10]+'</b></div>'+
+'</div>'+
+'<div class="card-foot">今日好运签 · 好运是彩头 努力是底气</div>';
+}
+
+/* ---------- 翻卡 ---------- */
+function flip(){
+if(flipped ||!current) return;
+flipped = true;
+$("flipCard").classList.add("flipped");
+$("flipTitle").textContent = "「"+current[1]+"」· "+current[0];
+$("flipHint").textContent = "这就是你的专属好运卡，保存下来讨个彩头。";
+chime([880, 1109, 1319]);
+setTimeout(function(){
+$("actionRow").classList.add("show");
+$("drawCount").textContent = "本次已抽 "+drawTotal+" 支 · 签池 28 支，轮换不重复";
+confetti();
+}, 550);
+}
+$("cardBack").addEventListener("click", flip);
+$("cardBack").addEventListener("keydown", function(e){
+if(e.key==="Enter" || e.key===" "){ e.preventDefault(); flip();}
+});
+
+function confetti(){
+var colors = ["#c72c22","#c39a3f","#e3c476","#f2a7bb","#7fae5a"];
+for(var i=0;i<42;i++){
+var p = document.createElement("div");
+p.className = "particle";
+var size = 7 + Math.random()*8;
+p.style.width = size+"px"; p.style.height = size*0.72+"px";
+p.style.left = (Math.random()*100)+"vw";
+p.style.background = colors[i%colors.length];
+p.style.animationDuration = (2.2 + Math.random()*1.8)+"s";
+p.style.animationDelay = (Math.random()*0.5)+"s";
+p.style.opacity = "0.95";
+document.body.appendChild(p);
+(function(el){ setTimeout(function(){ el.remove();}, 4600);})(p);
+}
+}
+
+/* ---------- 小行动打卡 ---------- */
+$("doneBtn").addEventListener("click", function(){
+if(this.classList.contains("done")){
+this.classList.remove("done");
+this.textContent = "今日小行动 · 做完点我打卡";
+}else{
+this.classList.add("done");
+this.textContent = "✓ 已打卡，好运+1，明天继续";
+chime([1047, 1319]);
+confetti();
+}
+});
+
+/* ---------- 复制文案 ---------- */
+function copyText(){
+var c = current;
+return ""+dateStr+"\n"+
+"今日心情："+mood.name+"｜抽到「"+c[1]+"」· "+c[0]+"（好运值 "+score+"）\n"+
+"签语："+c[2]+"，"+c[3]+"\n"+
+"解签："+mood.lead+c[4]+"\n"+
+"今日宜："+c[5]+"｜忌："+c[6]+"\n"+
+"幸运色："+c[7]+"｜幸运数字："+c[9]+"\n"+
+"今日小行动："+c[10]+"\n"+
+"来抖音小站摇一支，看看你今天是什么签？";
+}
+$("copyBtn").addEventListener("click", function(){
+if(!current) return;
+var text = copyText();
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try{ document.execCommand("copy"); toast("好运文案已复制，去分享吧");}
+catch(e){ toast("复制失败，长按卡片截图也可以");}
+ta.remove();
+}
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){
+toast("好运文案已复制，去分享吧");
+}, fallback);
+}else fallback();
+});
+
+/* ---------- 保存好运卡图片（Canvas 现场绘制） ---------- */
+function wrapText(ctx, text, x, y, maxW, lh){
+var line = "", lines = [];
+for(var i=0;i<text.length;i++){
+var test = line + text[i];
+if(ctx.measureText(test).width > maxW && line){ lines.push(line); line = text[i];}
+else line = test;
+}
+if(line) lines.push(line);
+lines.forEach(function(l,idx){ ctx.fillText(l, x, y + idx*lh);});
+return y + lines.length*lh;
+}
+$("saveBtn").addEventListener("click", function(){
+if(!current) return;
+var c = current, W = 750, H = 1060;
+var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+var ctx = cv.getContext("2d");
+var serif = '"Songti SC","STSong","SimSun",serif';
+var sans = '"PingFang SC","Microsoft YaHei",sans-serif';
+ctx.fillStyle = "#fff8ec"; ctx.fillRect(0,0,W,H);
+ctx.strokeStyle = "#c39a3f"; ctx.lineWidth = 4; ctx.strokeRect(26,26,W-52,H-52);
+ctx.strokeStyle = "#e8d5ae"; ctx.lineWidth = 1.5; ctx.strokeRect(42,42,W-84,H-84);
+ctx.textAlign = "center";
+ctx.fillStyle = "#8a7460"; ctx.font = "26px "+sans;
+ctx.fillText("今日好运签 · "+dateStr, W/2, 108);
+/* 签级印章 */
+ctx.save(); ctx.translate(W-150, 168); ctx.rotate(0.07);
+ctx.fillStyle = "#a91e1e";
+ctx.beginPath(); ctx.roundRect(-78,-34,156,68,12); ctx.fill();
+ctx.fillStyle = "#fff8ec"; ctx.font = "bold 36px "+serif;
+ctx.fillText(c[0], 0, 13); ctx.restore();
+ctx.fillStyle = "#6d5540"; ctx.font = "27px "+sans; ctx.textAlign = "left";
+ctx.fillText("今日心情 · "+mood.name, 84, 182);
+ctx.textAlign = "center";
+ctx.fillStyle = "#7d1414"; ctx.font = "bold 76px "+serif;
+ctx.fillText(c[1].split("").join("  "), W/2, 292);
+ctx.fillStyle = "#c39a3f"; ctx.font = "30px "+sans;
+ctx.fillText(stars()+" 好运值 "+score, W/2, 348);
+ctx.fillStyle = "#5a3d28"; ctx.font = "38px "+serif;
+ctx.fillText(c[2], W/2, 424);
+ctx.fillText(c[3], W/2, 482);
+ctx.fillStyle = "#6d5540"; ctx.font = "29px "+sans;
+var y = wrapText(ctx, mood.lead + c[4] + mood.wish + "。", W/2, 548, 580, 44);
+y += 26;
+ctx.strokeStyle = "#e3c476"; ctx.lineWidth = 2;
+ctx.beginPath(); ctx.moveTo(110,y); ctx.lineTo(W-110,y); ctx.stroke();
+y += 64;
+ctx.fillStyle = "#c39a3f"; ctx.font = "26px "+sans;
+ctx.fillText("宜", W/2-150, y);
+ctx.fillStyle = "#c72c22"; ctx.fillText("忌", W/2+150, y);
+ctx.fillStyle = "#33241a"; ctx.font = "bold 38px "+sans;
+ctx.fillText(c[5], W/2-150, y+54);
+ctx.fillText(c[6], W/2+150, y+54);
+y += 140;
+ctx.fillStyle = "#8a7460"; ctx.font = "25px "+sans;
+ctx.fillText("幸运色", W/2-190, y);
+ctx.fillText("幸运数字", W/2, y);
+ctx.fillText("今日小行动", W/2+190, y);
+ctx.beginPath(); ctx.arc(W/2-252, y+44, 17, 0, Math.PI*2);
+ctx.fillStyle = c[8]; ctx.fill();
+ctx.strokeStyle = "#e8d5ae"; ctx.stroke();
+ctx.fillStyle = "#33241a"; ctx.font = "bold 32px "+sans;
+ctx.fillText(c[7], W/2-168, y+56);
+ctx.font = "bold 44px "+sans;
+ctx.fillText(String(c[9]), W/2, y+58);
+ctx.font = "bold 27px "+sans;
+wrapText(ctx, c[10], W/2+190, y+42, 210, 36);
+ctx.fillStyle = "#8a7460"; ctx.font = "24px "+sans;
+ctx.fillText("好运是彩头 · 努力是底气", W/2, H-82);
+cv.toBlob(function(blob){
+if(!blob){ toast("生成失败，长按卡片截图也可以"); return;}
+var a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "今日好运签-"+c[1]+".png";
+document.body.appendChild(a); a.click(); a.remove();
+setTimeout(function(){ URL.revokeObjectURL(a.href);}, 3000);
+toast("好运卡图片已保存");
+}, "image/png");
+});
+
+/* ---------- 再抽一支 ---------- */
+$("againBtn").addEventListener("click", function(){
+resetTube();
+goStep(2);
+toast("再摇一支，看看下一份好运");
+});
+})();
+</script>
+</body>
+</html>
